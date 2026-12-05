@@ -268,3 +268,15 @@ create table `gen_reminder_sub` (
   primary key (`sub_id`),
   unique key uk_sub (member_id, template_id)
 ) engine=InnoDB default charset=utf8mb4 comment='订阅消息额度';
+
+-- ----------------------------
+-- 清理 RuoYi 自带、承脉已删除对应模块的菜单：
+-- PLUS官网外链(4)、测试菜单(5，示例模块)、租户管理(6，已关闭多租户)、Admin监控(117)、任务调度中心(120)
+-- ----------------------------
+create table tmp_kl_menu (menu_id bigint primary key);
+insert into tmp_kl_menu select menu_id from sys_menu where menu_id in (4, 5, 6, 117, 120);
+insert ignore into tmp_kl_menu select menu_id from sys_menu where parent_id in (4, 5, 6, 117, 120);
+insert ignore into tmp_kl_menu select m.menu_id from sys_menu m join (select menu_id from tmp_kl_menu) t on m.parent_id = t.menu_id;
+delete from sys_role_menu where menu_id in (select menu_id from tmp_kl_menu);
+delete from sys_menu where menu_id in (select menu_id from tmp_kl_menu);
+drop table tmp_kl_menu;

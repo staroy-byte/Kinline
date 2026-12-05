@@ -20,7 +20,8 @@ services:
       - ../backend/script/sql/ry_vue_5.X.sql:/docker-entrypoint-initdb.d/01_ry_vue.sql:ro
       - ../backend/script/sql/kinline.sql:/docker-entrypoint-initdb.d/02_kinline.sql:ro
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${KINLINE_DB_PASSWORD}"]
+      # 用 127.0.0.1 走 TCP：初始化阶段的临时服务器不监听网络，建表完成前不会误报健康
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${KINLINE_DB_PASSWORD}"]
       interval: 10s
       retries: 10
 

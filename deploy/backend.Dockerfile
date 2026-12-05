@@ -2,7 +2,8 @@
 FROM maven:3.9.9-eclipse-temurin-17 AS build
 WORKDIR /src
 COPY backend/ .
-RUN mvn -B -q -P prod -DskipTests package -pl ruoyi-admin -am
+# 依赖缓存在 BuildKit 缓存里，重新构建不必再下载
+RUN --mount=type=cache,target=/root/.m2 mvn -B -q -P prod -DskipTests package -pl ruoyi-admin -am
 
 FROM bellsoft/liberica-openjdk-rocky:17.0.16-cds
 RUN mkdir -p /ruoyi/server/logs /ruoyi/server/temp
