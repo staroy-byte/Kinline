@@ -1,0 +1,36 @@
+package org.dromara.kinline.config;
+
+import lombok.Data;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+import java.util.List;
+
+/**
+ * 承脉业务配置（application.yml 中的 kinline.*）
+ */
+@Data
+@ConfigurationProperties(prefix = "kinline")
+public class KinlineProperties {
+
+    private Wechat wechat = new Wechat();
+
+    private BirthdayReminder birthdayReminder = new BirthdayReminder();
+
+    @Data
+    public static class Wechat {
+        /** 小程序 AppID */
+        private String appId;
+        /** 小程序 AppSecret */
+        private String appSecret;
+        /** 生日提醒订阅消息模板 ID */
+        private String birthdayTemplateId;
+    }
+
+    @Data
+    public static class BirthdayReminder {
+        /** 定时任务表达式 */
+        private String cron = "0 0 8 * * ?";
+        /** 提前几天提醒，默认前 1 天和当天 */
+        private List<Integer> daysBefore = List.of(1, 0);
+    }
+}

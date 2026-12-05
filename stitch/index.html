@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>承脉 KinLine · 家谱微信小程序 UI 设计总览（Stitch 第二轮定稿 13 屏）</title>
+  <style>
+    :root {
+      --bg: #f7f3ea;
+      --card: #fffcf7;
+      --ink: #2b2b2b;
+      --muted: #666055;
+      --red: #a23b2c;
+      --gold: #b8935a;
+      --border: #e6dcbf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 243, 234, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .seal {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--red);
+      border-radius: 6px;
+      color: var(--red);
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff5f3;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn.active, .btn.primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    main {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+    .screen-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(184, 147, 90, 0.07);
+    }
+    .card-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--red);
+      background: #fdf0ed;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .title {
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      font-weight: 600;
+      font-size: 15px;
+      flex: 1;
+    }
+    .open-link {
+      font-size: 12px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .open-link:hover { text-decoration: underline; }
+    .viewport {
+      height: 680px;
+      overflow-y: auto;
+      background: #efeae0;
+      position: relative;
+    }
+    .viewport img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .viewport iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: var(--bg);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="seal">脉</div>
+      <div>
+        <h1>承脉 KinLine · 家谱微信小程序 UI 设计总览（第二轮定稿）</h1>
+        <div class="sub">Google Stitch 同步更新 · 13 个核心页面 + 女儿建档态预览 · 无字辈/无房支/纯中文大白话/5 代一致数据</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn active" id="mode-png" onclick="setMode('png')">高清长图模式 (PNG)</button>
+      <button class="btn" id="mode-html" onclick="setMode('html')">实时交互模式 (HTML)</button>
+      <a class="btn primary" href="https://stitch.google.com/projects/2369434630370187274" target="_blank" rel="noopener">打开 Stitch 在线画布 ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <script>
+    const SCREENS = [
+      { num: "01", slug: "01_home", html: "01_home.html", title: "首页（李氏家谱 · 近期生日 · 家族通知）" },
+      { num: "02", slug: "02_family_tree", html: "02_family_tree.html", title: "族谱树（五世画布 · 女儿入一代 · 定位到我）" },
+      { num: "03", slug: "03_person_living", html: "03_person_living.html", title: "人物详情（在世族人 · 关系路径）" },
+      { num: "04", slug: "04_person_deceased", html: "04_person_deceased.html", title: "人物详情（已故先人 · 曾祖父推导 · 寄语）" },
+      { num: "05", slug: "05_memorial", html: "05_memorial.html", title: "缅怀追思（献花 · 点灯 · 寄语）" },
+      { num: "06", slug: "06_relationship_calc", html: "06_relationship_calc.html", title: "称谓计算（堂叔/堂侄 · 关系路径 · 最近查询）" },
+      { num: "07", slug: "07_notice_list", html: "07_notice_list.html", title: "家族通知（谱主发布 · 日常通知列表）" },
+      { num: "08", slug: "08_notice_detail", html: "08_notice_detail.html", title: "通知详情（祠堂外景与合影 · 评论互动）" },
+      { num: "09A", slug: "09_add_relative", html: "09_add_relative.html", title: "添加亲属（配偶态 · 娘家信息 · 信息来源）" },
+      { num: "09B", slug: "09b_add_daughter", html: "09_add_relative.html#daughter", title: "添加亲属（女儿态 · 出嫁与子女简述）" },
+      { num: "10", slug: "10_join_claim", html: "10_join_claim.html", title: "加入家谱（最小隐私信息 · 申请建档）" },
+      { num: "11", slug: "11_join_pending", html: "11_join_pending.html", title: "等待谱主审核（三步进度 · 申请信息）" },
+      { num: "12", slug: "12_audit_center", html: "12_audit_center.html", title: "审核中心（加入申请 · 修改前后对比 · 批量新增）" },
+      { num: "13", slug: "13_profile", html: "13_profile.html", title: "我的（谱主视角 · 审核入口 · 生日隐私设置）" }
+    ];
+
+    let currentMode = "png";
+
+    function render() {
+      const grid = document.getElementById("grid");
+      grid.innerHTML = SCREENS.map(s => `
+        <section class="screen-card">
+          <div class="card-head">
+            <span class="badge">P${s.num}</span>
+            <span class="title">${s.title}</span>
+            <a class="open-link" href="${s.html}" target="_blank">单页打开 ↗</a>
+          </div>
+          <div class="viewport">
+            ${currentMode === "png"
+              ? `<img src="${s.slug}.png" alt="${s.title}" loading="lazy" />`
+              : `<iframe src="${s.html}" loading="lazy" title="${s.title}"></iframe>`
+            }
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById("mode-png").classList.toggle("active", mode === "png");
+      document.getElementById("mode-html").classList.toggle("active", mode === "html");
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>

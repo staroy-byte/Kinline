@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-bright": "#fdf9f0", "on-primary": "#ffffff", "primary-fixed-dim": "#ffb4a7", "surface-container-high": "#ece8df", "tertiary-container": "#645d46", "on-tertiary-container": "#e0d6ba", "on-secondary-container": "#795a26", "tertiary-fixed": "#ece2c5", "on-surface-variant": "#57423e", "inverse-primary": "#ffb4a7", "error": "#ba1a1a", "primary": "#822417", "on-tertiary-fixed-variant": "#4d4731", "on-surface": "#1c1c16", "secondary": "#785926", "on-secondary-fixed": "#281800", "secondary-container": "#fed394", "outline-variant": "#dec0bb", "on-tertiary-fixed": "#201b09", "secondary-fixed": "#ffddae", "on-primary-container": "#ffcbc2", "on-error-container": "#93000a", "surface-container": "#f1eee5", "surface-tint": "#a33c2d", "tertiary-fixed-dim": "#d0c6aa", "surface": "#fdf9f0", "background": "#fdf9f0", "on-primary-fixed-variant": "#832518", "inverse-surface": "#31302b", "on-error": "#ffffff", "secondary-fixed-dim": "#e9c083", "inverse-on-surface": "#f4f0e7", "surface-container-highest": "#e6e2d9", "on-tertiary": "#ffffff", "primary-fixed": "#ffdad4", "surface-container-lowest": "#ffffff", "primary-container": "#a23b2c", "tertiary": "#4b4630", "surface-variant": "#e6e2d9", "error-container": "#ffdad6", "surface-dim": "#dddad1", "on-background": "#1c1c16", "outline": "#8a716d", "on-secondary": "#ffffff", "on-primary-fixed": "#400100", "on-secondary-fixed-variant": "#5d4210", "surface-container-low": "#f7f3ea" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-lg": "1.5rem", "space-xl": "2.25rem", "gutter": "1rem", "space-xs": "0.375rem", "margin": "1.25rem", "space-md": "1rem", "space-sm": "0.625rem" }, fontFamily: { "headline-lg": ["Noto Serif SC", "serif"], "body-md": ["Source Sans 3", "sans-serif"], "headline-md": ["Noto Serif SC", "serif"], "headline-sm": ["Noto Serif SC", "serif"], "body-lg": ["Source Sans 3", "sans-serif"], "label-md": ["Source Sans 3", "sans-serif"], "headline-display": ["Noto Serif SC", "serif"], "label-lg": ["Source Sans 3", "sans-serif"], "label-sm": ["Source Sans 3", "sans-serif"] }, fontSize: { "headline-lg": ["22px", { lineHeight: "32px", fontWeight: "700" }], "body-md": ["16px", { lineHeight: "26px", fontWeight: "400" }], "headline-md": ["19px", { lineHeight: "28px", fontWeight: "600" }], "headline-sm": ["17px", { lineHeight: "26px", fontWeight: "600" }], "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }], "label-md": ["14px", { lineHeight: "20px", fontWeight: "500" }], "headline-display": ["28px", { lineHeight: "38px", fontWeight: "700" }], "label-lg": ["16px", { lineHeight: "22px", fontWeight: "600" }], "label-sm": ["13px", { lineHeight: "18px", fontWeight: "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(184,147,90,0.06)]"><div class="h-14 px-margin flex items-center justify-between relative"><button aria-label="返回上一页" class="w-11 h-11 -ml-2 rounded-full flex items-center justify-center text-on-surface active:bg-surface-container-high transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span></button><h1 class="font-headline-sm text-headline-sm tracking-wide text-on-surface absolute left-1/2 -translate-x-1/2">添加亲属</h1><div class="w-[87px] h-[32px] rounded-full bg-surface-container-highest/60 backdrop-blur-sm flex items-center justify-between px-space-sm shadow-[0_1px_4px_rgba(184,147,90,0.12)]"><button aria-label="小程序更多选项" class="w-6 h-6 flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[16px] leading-none">more_horiz</span></button><div class="w-px h-3.5 bg-outline-variant/60"></div><button aria-label="关闭小程序" class="w-6 h-6 flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[16px] leading-none">trip_origin</span></button></div></div></header><main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-32">
+<!-- 顶部提示条 -->
+<aside aria-label="当前关联亲属" class="sticky top-0 z-30 px-margin py-space-sm bg-surface-container-low shadow-[0_4px_16px_rgba(184,147,90,0.06)]">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 min-w-0">
+<div class="flex-shrink-0 w-6 h-6 bg-primary-container rounded flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[15px]">person_add</span>
+</div>
+<span class="font-headline-sm text-[13.5px] text-on-surface whitespace-nowrap">正在为 <span class="text-primary font-bold">李建国（第四世 · 长子）</span>添加亲属</span>
+</div>
+<button aria-label="切换对象" class="flex-shrink-0 px-2 py-1 text-primary hover:bg-primary-fixed/20 active:bg-primary-fixed/40 transition-colors font-label-md text-[13px] rounded flex items-center gap-0.5" type="button">
+<span>切换</span>
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+</button>
+</div>
+</aside>
+<div class="px-margin flex flex-col gap-space-lg mt-space-md">
+<!-- 1. 五个关系选项 -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-headline-md text-headline-md text-on-surface flex items-center gap-space-xs">
+<span class="w-1 h-4 bg-primary rounded-full"></span>
+          选择亲属关系
+        </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">点击切换</span>
+</div>
+<div aria-label="亲属关系选择" class="grid grid-cols-5 gap-2" role="radiogroup">
+<button aria-checked="true" class="rel-btn relative flex flex-col items-center justify-center py-3 px-1 rounded-xl bg-surface-container-lowest shadow-sm transition-all text-primary" data-rel="spouse" role="radio" style="box-shadow: 0 0 0 1.5px #a23b2c;" type="button">
+<div class="w-9 h-9 rounded-full bg-primary-container/10 flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[22px] text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="font-headline-sm text-[15px] font-bold text-on-surface">配偶</span>
+<div class="rel-check absolute top-1 right-1 w-4 h-4 bg-primary text-on-primary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[11px]">check</span>
+</div>
+</button>
+<button aria-checked="false" class="rel-btn relative flex flex-col items-center justify-center py-3 px-1 rounded-xl bg-surface-container-lowest shadow-sm transition-all text-on-surface" data-rel="son" role="radio" type="button">
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[22px] text-on-surface-variant">boy</span>
+</div>
+<span class="font-headline-sm text-[15px] text-on-surface">儿子</span>
+</button>
+<button aria-checked="false" class="rel-btn relative flex flex-col items-center justify-center py-3 px-1 rounded-xl bg-surface-container-lowest shadow-sm transition-all text-on-surface" data-rel="daughter" id="btn-rel-daughter" role="radio" type="button">
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[22px] text-on-surface-variant">girl</span>
+</div>
+<span class="font-headline-sm text-[15px] text-on-surface">女儿</span>
+</button>
+<button aria-checked="false" class="rel-btn relative flex flex-col items-center justify-center py-3 px-1 rounded-xl bg-surface-container-lowest shadow-sm transition-all text-on-surface" data-rel="father" role="radio" type="button">
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[22px] text-on-surface-variant">elderly</span>
+</div>
+<span class="font-headline-sm text-[15px] text-on-surface">父亲</span>
+</button>
+<button aria-checked="false" class="rel-btn relative flex flex-col items-center justify-center py-3 px-1 rounded-xl bg-surface-container-lowest shadow-sm transition-all text-on-surface" data-rel="mother" role="radio" type="button">
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[22px] text-on-surface-variant">elderly_woman</span>
+</div>
+<span class="font-headline-sm text-[15px] text-on-surface">母亲</span>
+</button>
+</div>
+</section>
+<!-- 2. 基本信息卡片 -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_4px_16px_rgba(184,147,90,0.06)] flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-1">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">badge</span>
+          基本信息
+        </h2>
+<span class="text-primary font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+          姓名必填
+        </span>
+</div>
+<!-- 姓名 -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="relative-name">姓名</label>
+<input class="w-full h-[52px] px-3.5 bg-surface-container-low rounded-lg text-on-surface font-body-lg text-body-lg focus:outline-none focus:ring-1 focus:ring-secondary text-left" id="relative-name" placeholder="请输入亲属姓名" type="text" value="王秀英"/>
+</div>
+<!-- 性别 -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold">性别</label>
+<div class="grid grid-cols-2 gap-2 h-[48px] bg-surface-container-low p-1 rounded-lg">
+<button class="rounded font-label-md text-label-md text-on-surface-variant flex items-center justify-center gap-1.5 transition-all" id="gender-male" type="button">
+<span class="material-symbols-outlined text-[18px]">male</span>
+            男
+          </button>
+<button class="rounded font-label-md text-label-md bg-surface-container-lowest text-primary shadow-sm font-bold flex items-center justify-center gap-1.5 transition-all" id="gender-female" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">female</span>
+            女
+          </button>
+</div>
+</div>
+<!-- 排行 -->
+<div class="flex flex-col gap-1.5 bg-surface-container-low/70 p-3 rounded-lg">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold">排行</label>
+<div class="flex items-center gap-3">
+<button aria-label="排位减少一位" class="w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<span class="font-headline-sm text-headline-sm text-primary font-bold min-w-[54px] text-center">第 2 位</span>
+<button aria-label="排位增加一位" class="w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">
+          同一父母的子女不分男女统一排序
+        </p>
+</div>
+<!-- 出生日期 -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold">出生日期</label>
+<div class="flex bg-surface-container-high rounded p-0.5">
+<button class="px-2.5 py-0.5 text-label-sm font-label-sm rounded text-on-surface-variant" type="button">公历</button>
+<button class="px-2.5 py-0.5 text-label-sm font-label-sm rounded bg-surface-container-lowest text-primary font-bold shadow-xs" type="button">农历</button>
+</div>
+</div>
+<div class="h-[52px] px-3.5 bg-surface-container-low rounded-lg flex items-center justify-between text-on-surface font-body-lg text-body-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">calendar_month</span>
+<span class="font-headline-sm text-headline-sm">1956年 腊月廿三</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+<div class="flex flex-wrap gap-2 pt-0.5">
+<button class="px-3 py-1.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm" type="button">只知道年份</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm" type="button">约</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm" type="button">不详</button>
+</div>
+</div>
+<!-- 生存状态 -->
+<div class="flex flex-col gap-1.5 pt-1">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold">生存状态</label>
+<div class="grid grid-cols-2 gap-2 h-[48px] bg-surface-container-low p-1 rounded-lg">
+<button class="rounded font-label-md text-label-md bg-surface-container-lowest text-secondary font-bold shadow-sm flex items-center justify-center gap-1.5" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span>
+            在世
+          </button>
+<button class="rounded font-label-md text-label-md text-on-surface-variant flex items-center justify-center gap-1.5" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-outline inline-block"></span>
+            已故
+          </button>
+</div>
+</div>
+<!-- 照片上传 -->
+<div class="flex flex-col gap-1.5 pt-1">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold">个人照片</label>
+<div class="w-full p-4 rounded-xl bg-surface-container-low flex items-center gap-space-md cursor-pointer hover:bg-surface-container transition-colors border border-dashed border-outline-variant">
+<div class="w-13 h-13 rounded-lg bg-surface-container-lowest shadow-sm flex-shrink-0 flex flex-col items-center justify-center text-primary p-2">
+<span class="material-symbols-outlined text-[26px]">photo_camera</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-md text-on-surface font-semibold">上传照片</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">拍照或从相册选择，老照片可直接翻拍</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3A. 娘家信息（选「配偶」或「母亲」时显示） -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_4px_16px_rgba(184,147,90,0.06)] flex flex-col gap-space-md" id="card-spouse-info">
+<div class="flex items-center justify-between pb-1">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">home</span>
+          娘家信息
+        </h2>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="spouse-father">父亲姓名</label>
+<input class="w-full h-[52px] px-3.5 bg-surface-container-low rounded-lg text-on-surface font-body-lg text-body-lg focus:outline-none focus:ring-1 focus:ring-secondary" id="spouse-father" placeholder="请输入娘家父亲姓名" type="text" value="王德隆"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="spouse-origin">籍贯</label>
+<div class="relative flex items-center">
+<input class="w-full h-[52px] px-3.5 bg-surface-container-low rounded-lg text-on-surface font-body-lg text-body-lg focus:outline-none focus:ring-1 focus:ring-secondary pr-10" id="spouse-origin" placeholder="请输入娘家籍贯" type="text" value="福建省泉州市晋江安海镇"/>
+<span class="material-symbols-outlined absolute right-3 text-on-surface-variant text-[20px]">location_on</span>
+</div>
+</div>
+</section>
+<!-- 3B. 出嫁与子女（选「女儿」时显示） -->
+<section class="hidden bg-surface-container-lowest rounded-xl p-space-md shadow-[0_4px_16px_rgba(184,147,90,0.06)] flex-col gap-space-md" id="card-daughter-info">
+<div class="flex items-center justify-between pb-1">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">family_restroom</span>
+          出嫁与子女
+        </h2>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="husband-name">丈夫姓名</label>
+<input class="w-full h-[52px] px-3.5 bg-surface-container-low rounded-lg text-on-surface font-body-lg text-body-lg focus:outline-none focus:ring-1 focus:ring-secondary" id="husband-name" placeholder="请输入丈夫姓名（选填）" type="text" value="张建华"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="daughter-children">子女简述</label>
+<textarea class="w-full px-3.5 py-3 bg-surface-container-low rounded-lg text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-secondary resize-none" id="daughter-children" placeholder="如：适张氏，生一子一女：张浩、张雨" rows="3"></textarea>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">
+          女儿的子女只做文字记录，不进入族谱树
+        </p>
+</div>
+</section>
+<!-- 4. 信息来源 -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_4px_16px_rgba(184,147,90,0.06)] flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-1">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">fact_check</span>
+          信息来源
+        </h2>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="interview-source">谁提供的信息</label>
+<input class="w-full h-[52px] px-3.5 bg-surface-container-low rounded-lg text-on-surface font-body-lg text-body-lg focus:outline-none focus:ring-1 focus:ring-secondary" id="interview-source" placeholder="如：三叔公口述、老家旧谱" type="text" value="三叔公口述"/>
+</div>
+<div class="p-3 bg-primary-fixed/20 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[22px]">help</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-primary font-bold">标记为待核实</span>
+<span class="font-label-sm text-[12px] text-on-surface-variant mt-0.5">暂时记不准时开启，方便以后再核对</span>
+</div>
+</div>
+<button aria-checked="true" class="w-12 h-7 bg-primary rounded-full relative p-0.5 flex items-center transition-colors" role="switch" type="button">
+<span class="w-6 h-6 bg-on-primary rounded-full shadow-md transform translate-x-5 transition-transform flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+</span>
+</button>
+</div>
+</section>
+</div>
+<!-- 底部双按钮栏 -->
+<footer class="fixed bottom-0 left-0 right-0 z-40 bg-surface-bright/95 backdrop-blur-md px-margin py-3 shadow-[0_-4px_20px_rgba(184,147,90,0.12)]">
+<div class="max-w-screen-md mx-auto flex flex-col gap-2">
+<div class="grid grid-cols-2 gap-3">
+<button class="h-[52px] rounded-lg bg-surface-container-lowest text-primary font-headline-sm text-headline-sm font-semibold active:bg-surface-container flex items-center justify-center gap-1.5 transition-all shadow-sm" style="box-shadow: inset 0 0 0 1.5px #a23b2c;" type="button">
+<span class="material-symbols-outlined text-[20px]">save</span>
+          仅保存
+        </button>
+<button class="h-[52px] rounded-lg bg-primary text-on-primary font-headline-sm text-headline-sm font-bold active:bg-primary-container shadow-md shadow-primary/20 flex items-center justify-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+          保存并继续添加
+        </button>
+</div>
+<div class="flex items-center justify-center gap-1 text-on-surface-variant font-label-sm text-[12px]">
+<span>提交后需谱主审核</span>
+</div>
+</div>
+</footer>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const radios = document.querySelectorAll('.rel-btn');
+    const spouseCard = document.getElementById('card-spouse-info');
+    const daughterCard = document.getElementById('card-daughter-info');
+    const nameInput = document.getElementById('relative-name');
+    const maleBtn = document.getElementById('gender-male');
+    const femaleBtn = document.getElementById('gender-female');
+
+    function setGender(isFemale) {
+      if (!maleBtn || !femaleBtn) return;
+      if (isFemale) {
+        femaleBtn.className = 'rounded font-label-md text-label-md bg-surface-container-lowest text-primary shadow-sm font-bold flex items-center justify-center gap-1.5 transition-all';
+        maleBtn.className = 'rounded font-label-md text-label-md text-on-surface-variant flex items-center justify-center gap-1.5 transition-all';
+      } else {
+        maleBtn.className = 'rounded font-label-md text-label-md bg-surface-container-lowest text-primary shadow-sm font-bold flex items-center justify-center gap-1.5 transition-all';
+        femaleBtn.className = 'rounded font-label-md text-label-md text-on-surface-variant flex items-center justify-center gap-1.5 transition-all';
+      }
+    }
+
+    function selectRelation(radio) {
+      const rel = radio.getAttribute('data-rel');
+      radios.forEach(r => {
+        r.setAttribute('aria-checked', 'false');
+        r.style.boxShadow = '';
+        const chk = r.querySelector('.rel-check');
+        if (chk) chk.remove();
+        const label = r.querySelector('span:last-of-type');
+        if (label) label.classList.remove('font-bold');
+      });
+      radio.setAttribute('aria-checked', 'true');
+      radio.style.boxShadow = '0 0 0 1.5px #a23b2c';
+      const badge = document.createElement('div');
+      badge.className = 'rel-check absolute top-1 right-1 w-4 h-4 bg-primary text-on-primary rounded-full flex items-center justify-center';
+      badge.innerHTML = '<span class="material-symbols-outlined text-[11px]">check</span>';
+      radio.appendChild(badge);
+
+      if (rel === 'daughter') {
+        spouseCard.classList.add('hidden');
+        spouseCard.classList.remove('flex');
+        daughterCard.classList.remove('hidden');
+        daughterCard.classList.add('flex');
+        if (nameInput) nameInput.value = '李承敏';
+        setGender(true);
+      } else if (rel === 'spouse' || rel === 'mother') {
+        daughterCard.classList.add('hidden');
+        daughterCard.classList.remove('flex');
+        spouseCard.classList.remove('hidden');
+        spouseCard.classList.add('flex');
+        if (nameInput && rel === 'spouse') nameInput.value = '王秀英';
+        setGender(true);
+      } else {
+        daughterCard.classList.add('hidden');
+        daughterCard.classList.remove('flex');
+        spouseCard.classList.add('hidden');
+        spouseCard.classList.remove('flex');
+        setGender(false);
+      }
+    }
+
+    radios.forEach(radio => {
+      radio.addEventListener('click', () => selectRelation(radio));
+    });
+
+    if (window.location.hash === '#daughter') {
+      const dBtn = document.getElementById('btn-rel-daughter');
+      if (dBtn) selectRelation(dBtn);
+    }
+  });
+</script></main></body></html>

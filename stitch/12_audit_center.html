@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html class="h-full" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-tint": "#a33c2d", "on-tertiary-container": "#e0d6ba", "error-container": "#ffdad6", "surface-dim": "#dddad1", "on-background": "#1c1c16", "on-error": "#ffffff", "background": "#fdf9f0", "secondary-container": "#fed394", "on-secondary": "#ffffff", "surface-container": "#f1eee5", "error": "#ba1a1a", "inverse-on-surface": "#f4f0e7", "on-secondary-container": "#795a26", "primary-container": "#a23b2c", "on-primary": "#ffffff", "surface-bright": "#fdf9f0", "on-tertiary-fixed": "#201b09", "on-primary-fixed": "#400100", "outline-variant": "#dec0bb", "on-secondary-fixed": "#281800", "tertiary-fixed": "#ece2c5", "tertiary-fixed-dim": "#d0c6aa", "on-primary-container": "#ffcbc2", "on-primary-fixed-variant": "#832518", "surface-container-high": "#ece8df", "inverse-surface": "#31302b", "primary": "#822417", "on-secondary-fixed-variant": "#5d4210", "surface-container-highest": "#e6e2d9", "outline": "#8a716d", "surface-container-lowest": "#ffffff", "on-surface": "#1c1c16", "secondary": "#785926", "primary-fixed": "#ffdad4", "surface-variant": "#e6e2d9", "on-surface-variant": "#57423e", "primary-fixed-dim": "#ffb4a7", "secondary-fixed-dim": "#e9c083", "surface-container-low": "#f7f3ea", "secondary-fixed": "#ffddae", "on-tertiary": "#ffffff", "on-error-container": "#93000a", "tertiary-container": "#645d46", "on-tertiary-fixed-variant": "#4d4731", "inverse-primary": "#ffb4a7", "surface": "#fdf9f0", "tertiary": "#4b4630" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1rem", "space-xl": "2.25rem", "space-sm": "0.625rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xs": "0.375rem", "margin": "1.25rem" }, "fontFamily": { "label-md": ["\"Source Sans 3\""], "headline-md": ["\"Noto Serif SC\"", "serif"], "body-lg": ["\"Source Sans 3\""], "headline-display": ["\"Noto Serif SC\"", "serif"], "label-lg": ["\"Source Sans 3\""], "headline-lg": ["\"Noto Serif SC\"", "serif"], "body-md": ["\"Source Sans 3\""], "headline-sm": ["\"Noto Serif SC\"", "serif"], "label-sm": ["\"Source Sans 3\""] }, "fontSize": { "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "headline-md": ["19px", { "lineHeight": "28px", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-display": ["28px", { "lineHeight": "38px", "fontWeight": "700" }], "label-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }], "headline-lg": ["22px", { "lineHeight": "32px", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "headline-sm": ["17px", { "lineHeight": "26px", "fontWeight": "600" }], "label-sm": ["13px", { "lineHeight": "18px", "fontWeight": "500" }] } } } };</script><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; min-height: 100%; background-color: #fdf9f0; } body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(184,147,90,0.06)]"><div class="h-14 px-margin flex items-center justify-between relative"><button aria-label="返回上一页" class="w-11 h-11 -ml-2 flex items-center justify-center rounded-full text-on-surface active:bg-surface-container transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-wide absolute left-1/2 -translate-x-1/2">审核中心</h1><div class="w-[87px] h-[32px] rounded-full bg-surface-container-highest/60 backdrop-blur-sm flex items-center justify-between px-space-sm shadow-[0_1px_4px_rgba(184,147,90,0.12)]"><button aria-label="小程序更多操作" class="w-6 h-6 flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[16px] leading-none">more_horiz</span></button><div class="w-px h-3.5 bg-outline-variant/60"></div><button aria-label="关闭小程序" class="w-6 h-6 flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[16px] leading-none">trip_origin</span></button></div></div></header><main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-10">
+<!-- 顶部概览卡：仅保留两项数字 -->
+<section class="px-margin pt-space-md">
+<div class="rounded-xl bg-surface-container-low p-space-md shadow-sm grid grid-cols-2 divide-x divide-outline-variant/40">
+<div class="flex flex-col items-center justify-center py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">待审核</span>
+<span class="font-headline-display text-[28px] font-bold text-primary mt-0.5">12</span>
+</div>
+<div class="flex flex-col items-center justify-center py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">今日已处理</span>
+<span class="font-headline-display text-[28px] font-bold text-secondary mt-0.5">5</span>
+</div>
+</div>
+</section>
+<!-- 分段切换栏 -->
+<section class="px-margin mt-space-md sticky top-14 z-30 bg-surface/95 backdrop-blur-md py-2">
+<div class="flex items-center gap-1.5 p-1 bg-surface-container rounded-lg shadow-sm" role="tablist">
+<button aria-selected="true" class="flex-1 py-2.5 px-1.5 rounded-md bg-surface-container-lowest text-primary shadow-sm flex items-center justify-center transition-all" role="tab" type="button">
+<span class="font-label-md text-[13px] font-bold">加入申请（3）</span>
+</button>
+<button aria-selected="false" class="flex-1 py-2.5 px-1.5 rounded-md text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-all" role="tab" type="button">
+<span class="font-label-md text-[13px] font-medium">信息修改（7）</span>
+</button>
+<button aria-selected="false" class="flex-1 py-2.5 px-1.5 rounded-md text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-all" role="tab" type="button">
+<span class="font-label-md text-[13px] font-medium">评论（2）</span>
+</button>
+</div>
+</section>
+<!-- 加入申请列表 -->
+<section class="px-margin mt-space-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-1.5 px-1">
+<span class="w-1.5 h-3.5 bg-primary rounded-full"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">加入申请</span>
+</div>
+<!-- 加入申请卡 1：认领已有节点 -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0 shadow-xs">
+<img alt="微信头像" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdFbFD-5HyM8XzVIMLqrwpVAGHIv6yrJfzQN2tTQNrGDaZw_KWMxaXlbGsujxRIb1fvlKeVdSBAqXNJaX2zIx24-06KcA5nR1TkphX_XsI3P1VspRvDXE5mJuZ7wFmJZHg91hRNRY6n3nwKVH4z07B3rfoJE70TJgnZELG-gHeDGxgSzFdn4UBtVeeZH6WEFDq2QBNzuxi4aLZzysZ03tF1ymudcrIWD-r4QgEd70TtnyaMXuF99JEOJm3Q68ngw"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">清风明月</span>
+<span class="font-label-sm text-label-sm text-outline">微信昵称</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-sm text-label-sm font-semibold">认领身份</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">认领身份</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">李小明 · 第五世 · 父 李建国</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">申请时间</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2027-03-28 10:24</span>
+</div>
+</div>
+<div class="pt-1 flex items-center gap-2.5">
+<button class="h-10 px-4 rounded-lg bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-semibold flex-1 active:opacity-75 transition-opacity" type="button">拒绝</button>
+<button class="h-10 px-5 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex-[1.3] shadow-xs active:bg-primary-container transition-colors" type="button">通过</button>
+</div>
+</article>
+<!-- 加入申请卡 2：谱中暂无我 -> 申请建档 -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0 shadow-xs">
+<img alt="微信头像" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5kahrM05-cu6VDPKjzKi0mBt00IJLKbwv4xcLj9NT6XTgRq-MdyRw3JhWnC_gX5TvwgxgKulxNSdt2dmjL7NCq82__LbHQJa5mp76IzP_lWoDbqKsJr8man0VrwCxVyfiKOgD8Fwf779179umdLQGxiT3w7g3JnUD7dUhU9UPZgyh6mzwlakFhtW411VudKBFixgqDEYMZ-lXkcqKHdAjByqYwBNRJGUl4OvvGxt6ZAmMPwkLodud1_Yif9mXbg"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">云淡风轻</span>
+<span class="font-label-sm text-label-sm text-outline">微信昵称</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-secondary-container/70 text-on-secondary-container font-label-sm text-label-sm font-semibold">申请建档</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">申请人姓名</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">李承宇（第五世）</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">指定父母</span>
+<span class="font-label-md text-label-md text-on-surface">父 李文海 · 母 陈美兰</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">申请时间</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2027-03-27 16:45</span>
+</div>
+</div>
+<div class="pt-1 flex items-center gap-2.5">
+<button class="h-10 px-4 rounded-lg bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-semibold flex-1 active:opacity-75 transition-opacity" type="button">拒绝</button>
+<button class="h-10 px-5 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex-[1.3] shadow-xs active:bg-primary-container transition-colors" type="button">通过</button>
+</div>
+</article>
+</section>
+<!-- 信息修改列表 -->
+<section class="px-margin mt-space-lg flex flex-col gap-space-md">
+<div class="flex items-center gap-1.5 px-1">
+<span class="w-1.5 h-3.5 bg-secondary rounded-full"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">信息修改</span>
+</div>
+<!-- 修改卡片 1：新旧值对比 -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">修改对象：李建国（第四世 · 长子）</span>
+<span class="font-label-sm text-label-sm text-outline">09:15</span>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+        提交人：<strong class="text-on-surface">李宗礼</strong>
+</div>
+<div class="flex flex-col gap-2">
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant">出生日期</span>
+<div class="flex items-center gap-2 font-label-md text-label-md flex-wrap">
+<span class="line-through text-outline">公历 1952-03-14</span>
+<span class="material-symbols-outlined text-[14px] text-primary">arrow_forward</span>
+<span class="text-primary font-bold bg-primary/10 px-2 py-0.5 rounded">农历 壬辰年二月十九（1952-03-15）</span>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant">配偶娘家籍贯</span>
+<div class="flex items-center gap-2 font-label-md text-label-md flex-wrap">
+<span class="line-through text-outline">福建泉州</span>
+<span class="material-symbols-outlined text-[14px] text-primary">arrow_forward</span>
+<span class="text-primary font-bold bg-primary/10 px-2 py-0.5 rounded">福建省晋江市安海镇金井村</span>
+</div>
+</div>
+</div>
+<div class="px-2.5 py-2 bg-surface-container-high/40 rounded text-label-sm text-on-surface-variant">
+        信息来源：三叔公口述
+      </div>
+<div class="pt-1 flex items-center gap-2.5">
+<button class="h-10 px-4 rounded-lg bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-semibold flex-1" type="button">驳回</button>
+<button class="h-10 px-4 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex-[1.3]" type="button">通过</button>
+</div>
+</article>
+<!-- 修改卡片 2：批量新增 -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-2.5">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">新增配偶 1 人、子女 2 人</h3>
+<p class="mt-0.5 font-label-sm text-label-sm text-on-surface-variant">关联对象：李文海（第四世） · 提交人：李宗礼</p>
+</div>
+<span class="font-label-sm text-label-sm text-outline shrink-0">昨天</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between py-1">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant text-[11px]">配偶</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">陈美兰</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">女 · 生于 1962 年</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-secondary-container/50 text-on-secondary-container text-[11px]">长子</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">李承霖</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">第五世 · 生于 1989 年</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-secondary-container/50 text-on-secondary-container text-[11px]">次女</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">李承萱</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">第五世 · 生于 1993 年</span>
+</div>
+</div>
+<div class="pt-1 flex items-center gap-2.5">
+<button class="h-10 px-4 rounded-lg bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-semibold flex-1" type="button">驳回</button>
+<button class="h-10 px-4 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex-[1.3]" type="button">通过</button>
+</div>
+</article>
+</section>
+</div></main></body></html>

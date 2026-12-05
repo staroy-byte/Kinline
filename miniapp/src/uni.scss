@@ -1,0 +1,15 @@
+/* 承脉设计令牌，来源 stitch/DESIGN.md（新中式 · 长辈友好） */
+$kl-primary: #A23B2C;        // 朱砂红：主按钮、强调
+$kl-primary-active: #8A2E20;
+$kl-gold: #B8935A;           // 点缀金：细线、图标、连接线
+$kl-border: #E6DCBF;         // 淡金细边：卡片描边
+$kl-bg: #F7F3EA;             // 宣纸米白：页面背景
+$kl-surface: #FFFCF7;        // 纯净米白：卡片
+$kl-ink: #2B2B2B;            // 正文
+$kl-ink-2: #666055;          // 次要文字
+$kl-ink-3: #8F887C;          // 辅助说明
+
+$kl-font-serif: "Noto Serif SC", "Songti SC", serif;
+$kl-font-body: 32rpx;        // 正文不小于 16px
+$kl-radius-card: 24rpx;      // 12px
+$kl-touch-min: 96rpx;        // 点击区域不小于 48px

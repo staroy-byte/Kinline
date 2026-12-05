@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fdf9f0;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-dim": "#dddad1", "on-secondary-fixed-variant": "#5d4210", "on-background": "#1c1c16", "on-secondary-container": "#795a26", "surface-container-highest": "#e6e2d9", "error": "#ba1a1a", "on-error-container": "#93000a", "outline": "#8a716d", "secondary-container": "#fed394", "on-surface": "#1c1c16", "on-error": "#ffffff", "tertiary-fixed": "#ece2c5", "surface-variant": "#e6e2d9", "secondary-fixed": "#ffddae", "background": "#fdf9f0", "on-primary": "#ffffff", "surface-container-lowest": "#ffffff", "outline-variant": "#dec0bb", "tertiary-fixed-dim": "#d0c6aa", "on-secondary-fixed": "#281800", "surface-container": "#f1eee5", "error-container": "#ffdad6", "on-primary-fixed": "#400100", "primary-container": "#a23b2c", "inverse-primary": "#ffb4a7", "on-tertiary-fixed-variant": "#4d4731", "tertiary-container": "#645d46", "on-tertiary-fixed": "#201b09", "primary": "#822417", "tertiary": "#4b4630", "inverse-surface": "#31302b", "surface-container-high": "#ece8df", "on-surface-variant": "#57423e", "secondary": "#785926", "surface-container-low": "#f7f3ea", "on-tertiary-container": "#e0d6ba", "surface": "#fdf9f0", "on-primary-fixed-variant": "#832518", "primary-fixed": "#ffdad4", "primary-fixed-dim": "#ffb4a7", "inverse-on-surface": "#f4f0e7", "on-tertiary": "#ffffff", "on-secondary": "#ffffff", "surface-bright": "#fdf9f0", "on-primary-container": "#ffcbc2", "surface-tint": "#a33c2d", "secondary-fixed-dim": "#e9c083" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin": "1.25rem", "space-xl": "2.25rem", "gutter": "1rem", "space-xs": "0.375rem", "space-sm": "0.625rem", "space-md": "1rem", "space-lg": "1.5rem" }, fontFamily: { "headline-display": ["Noto Serif SC", "serif"], "label-lg": ["\"Source Sans 3\"", "sans-serif"], "body-md": ["\"Source Sans 3\"", "sans-serif"], "headline-md": ["Noto Serif SC", "serif"], "headline-lg": ["Noto Serif SC", "serif"], "label-md": ["\"Source Sans 3\"", "sans-serif"], "body-lg": ["\"Source Sans 3\"", "sans-serif"], "headline-sm": ["Noto Serif SC", "serif"], "label-sm": ["\"Source Sans 3\"", "sans-serif"], "seal": ["Noto Serif SC", "serif"] }, fontSize: { "headline-display": ["28px", { "lineHeight": "38px", "fontWeight": "700" }], "label-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }], "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "headline-md": ["19px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-lg": ["22px", { "lineHeight": "32px", "fontWeight": "700" }], "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-sm": ["17px", { "lineHeight": "26px", "fontWeight": "600" }], "label-sm": ["13px", { "lineHeight": "18px", "fontWeight": "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(184,147,90,0.08)]"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-sm bg-primary/10 flex items-center justify-center"><span class="text-primary font-headline-sm text-label-sm font-bold tracking-widest leading-none">脉</span></div><h1 class="font-headline-md text-headline-sm text-on-surface tracking-wide select-none">族谱</h1></div><div class="flex items-center"><div class="w-[87px] h-[32px] rounded-full bg-surface-container-highest/60 backdrop-blur-sm flex items-center justify-between px-space-sm shadow-[0_1px_4px_rgba(184,147,90,0.12)]"><button aria-label="小程序更多选项" class="w-6 h-6 flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[16px] leading-none">more_horiz</span></button><div class="w-px h-3.5 bg-outline-variant/60"></div><button aria-label="关闭小程序" class="w-6 h-6 flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[16px] leading-none">trip_origin</span></button></div></div></div></header><main class="flex flex-col relative w-full pt-14 pb-20 bg-surface min-h-screen"><div class="flex flex-col flex-1 w-full text-on-surface select-none">
+<!-- 顶部检索与信息图例栏 -->
+<div class="sticky top-0 z-40 bg-surface/95 backdrop-blur-md px-margin pt-space-xs pb-space-sm space-y-space-sm">
+<div class="h-[50px] px-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[22px]">search</span>
+<input class="w-full bg-transparent font-body-md text-on-surface placeholder:text-outline focus:outline-none" id="genealogySearch" placeholder="搜索族人姓名" type="text"/>
+<button aria-label="清空搜索" class="hidden w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-on-surface active:scale-95 transition-transform" id="clearSearchBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="px-1.5 py-0.5 rounded text-[11px] font-label-sm bg-primary/10 text-primary font-bold">陇西堂</span>
+<span class="font-headline-sm text-label-md text-on-surface truncate">李氏家谱 · 共 5 代 · 512 人</span>
+</div>
+</div>
+<!-- 四项规范图例 -->
+<div class="flex items-center justify-between text-[12px] font-label-sm text-on-surface-variant pt-0.5">
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-3.5 rounded-full bg-tertiary"></span>
+<span>本宗男性</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-3.5 rounded-full bg-primary"></span>
+<span>女儿</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-3.5 rounded-full bg-secondary"></span>
+<span>嫁入配偶</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-3.5 h-3.5 rounded bg-surface-container-highest text-outline text-[10px] flex items-center justify-center font-headline-sm leading-none">故</span>
+<span>已故</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 族谱树画布主视口 -->
+<div class="relative flex-1 w-full overflow-hidden bg-surface">
+<div class="relative w-full overflow-x-auto overflow-y-visible" id="scrollCanvas">
+<div class="min-w-[390px] pb-24 flex relative">
+<!-- 左侧世代刻度栏（仅第一世至第五世） -->
+<aside class="sticky left-0 z-30 w-12 shrink-0 bg-surface/95 backdrop-blur-md py-5 flex flex-col justify-between items-center border-r border-outline-variant/25">
+<div class="flex flex-col items-center justify-center h-[68px]">
+<span class="px-1.5 py-1 rounded bg-surface-container-high text-on-surface font-headline-sm text-[12px] leading-tight text-center">第一世</span>
+</div>
+<div class="w-px h-7 bg-outline-variant/50"></div>
+<div class="flex flex-col items-center justify-center h-[68px]">
+<span class="px-1.5 py-1 rounded bg-surface-container-high text-on-surface font-headline-sm text-[12px] leading-tight text-center">第二世</span>
+</div>
+<div class="w-px h-7 bg-outline-variant/50"></div>
+<div class="flex flex-col items-center justify-center h-[68px]">
+<span class="px-1.5 py-1 rounded bg-surface-container-high text-on-surface font-headline-sm text-[12px] leading-tight text-center">第三世</span>
+</div>
+<div class="w-px h-7 bg-outline-variant/50"></div>
+<div class="flex flex-col items-center justify-center h-[68px]">
+<span class="px-1.5 py-1 rounded bg-surface-container-high text-on-surface font-headline-sm text-[12px] leading-tight text-center">第四世</span>
+</div>
+<div class="w-px h-7 bg-outline-variant/50"></div>
+<div class="flex flex-col items-center justify-center h-[72px]">
+<span class="px-1.5 py-1 rounded bg-secondary-container text-on-secondary-container font-headline-sm text-[12px] font-bold leading-tight text-center">第五世</span>
+</div>
+</aside>
+<!-- 树状世系节点容器 -->
+<div class="flex-1 px-2 py-5 flex flex-col items-center relative max-w-[342px]">
+<!-- 第一世 -->
+<section aria-label="第一世" class="flex flex-col items-center w-full">
+<div class="flex items-center gap-1.5">
+<div class="relative w-[98px] h-[62px] rounded-xl bg-surface-container p-2 flex items-center shadow-xs">
+<div class="w-1.5 h-full rounded-full bg-tertiary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">李崇山</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">长子</span>
+</div>
+<div class="absolute top-1.5 right-1.5 w-4 h-4 rounded bg-surface-container-highest flex items-center justify-center">
+<span class="text-[10px] font-headline-sm text-outline leading-none">故</span>
+</div>
+</div>
+<div class="w-2.5 h-0.5 bg-secondary"></div>
+<div class="relative w-[86px] h-[62px] rounded-xl bg-surface-container p-2 flex items-center shadow-xs">
+<div class="w-1.5 h-full rounded-full bg-secondary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">黄氏</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">配偶</span>
+</div>
+<div class="absolute top-1.5 right-1.5 w-4 h-4 rounded bg-surface-container-highest flex items-center justify-center">
+<span class="text-[10px] font-headline-sm text-outline leading-none">故</span>
+</div>
+</div>
+</div>
+<div class="w-0.5 h-4 bg-secondary"></div>
+<div class="w-[186px] h-0.5 bg-secondary relative">
+<span class="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+</section>
+<!-- 第二世 -->
+<section aria-label="第二世" class="flex justify-center items-start gap-2.5 w-full">
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-3.5 bg-secondary"></div>
+<div class="flex items-center gap-1">
+<a class="relative w-[94px] h-[62px] rounded-xl bg-surface-container p-2 flex items-center shadow-xs" href="04_person_deceased.html">
+<div class="w-1.5 h-full rounded-full bg-tertiary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">李德福</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">长子</span>
+</div>
+<div class="absolute top-1.5 right-1.5 w-4 h-4 rounded bg-surface-container-highest flex items-center justify-center">
+<span class="text-[10px] font-headline-sm text-outline leading-none">故</span>
+</div>
+</a>
+<div class="w-2 h-0.5 bg-secondary"></div>
+<div class="relative w-[80px] h-[62px] rounded-xl bg-surface-container p-2 flex items-center shadow-xs">
+<div class="w-1.5 h-full rounded-full bg-secondary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">陈氏</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">配偶</span>
+</div>
+<div class="absolute top-1.5 right-1.5 w-4 h-4 rounded bg-surface-container-highest flex items-center justify-center">
+<span class="text-[10px] font-headline-sm text-outline leading-none">故</span>
+</div>
+</div>
+</div>
+<div class="w-0.5 h-4 bg-secondary"></div>
+<div class="w-[212px] h-0.5 bg-secondary relative ml-6">
+<span class="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-3.5 bg-secondary"></div>
+<div class="relative w-[90px] h-[62px] rounded-xl bg-surface-container p-2 flex items-center shadow-xs">
+<div class="w-1.5 h-full rounded-full bg-tertiary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">李德昌</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">次子</span>
+</div>
+<div class="absolute top-1.5 right-1.5 w-4 h-4 rounded bg-surface-container-highest flex items-center justify-center">
+<span class="text-[10px] font-headline-sm text-outline leading-none">故</span>
+</div>
+</div>
+<span class="mt-1 px-2 py-0.5 rounded-full bg-surface-container-high text-secondary text-[10px] font-label-md">+3</span>
+</div>
+</section>
+<!-- 第三世 -->
+<section aria-label="第三世" class="flex justify-center items-start gap-2 w-full">
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-3.5 bg-secondary"></div>
+<div class="relative w-[96px] h-[62px] rounded-xl bg-surface-container-lowest p-2 flex items-center shadow-sm">
+<div class="w-1.5 h-full rounded-full bg-tertiary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">李宗盛</span>
+<span class="font-label-sm text-[11px] text-secondary">长子</span>
+</div>
+</div>
+<div class="w-0.5 h-4 bg-secondary"></div>
+<div class="w-[144px] h-0.5 bg-secondary relative ml-14">
+<span class="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-3.5 bg-secondary"></div>
+<div class="relative w-[96px] h-[62px] rounded-xl bg-surface-container-lowest p-2 flex items-center shadow-sm">
+<div class="w-1.5 h-full rounded-full bg-tertiary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">李宗礼</span>
+<span class="font-label-sm text-[11px] text-secondary">次子</span>
+</div>
+</div>
+<span class="mt-1 px-2 py-0.5 rounded-full bg-surface-container-high text-secondary text-[10px] font-label-md">+2</span>
+</div>
+<!-- 第三世女儿卡片：无下方子女连线或+N，右下角入一代 -->
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-3.5 bg-secondary"></div>
+<div class="relative w-[100px] h-[62px] rounded-xl bg-surface-container-lowest p-2 flex items-center shadow-sm">
+<div class="w-1.5 h-full rounded-full bg-primary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">李秀琴</span>
+<span class="font-label-sm text-[11px] text-primary">长女</span>
+</div>
+<span class="absolute bottom-1 right-1.5 text-[10px] text-outline font-label-sm">入一代</span>
+</div>
+</div>
+</section>
+<!-- 第四世 -->
+<section aria-label="第四世" class="flex justify-center items-start gap-2 w-full">
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-3.5 bg-secondary"></div>
+<a class="relative w-[96px] h-[62px] rounded-xl bg-surface-container-lowest p-2 flex items-center shadow-sm" href="03_person_living.html">
+<div class="w-1.5 h-full rounded-full bg-tertiary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">李建国</span>
+<span class="font-label-sm text-[11px] text-secondary">长子</span>
+</div>
+</a>
+<span class="mt-1 px-2 py-0.5 rounded-full bg-surface-container-high text-secondary text-[10px] font-label-md">+3</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-3.5 bg-secondary"></div>
+<div class="flex items-center gap-1">
+<div class="relative w-[94px] h-[62px] rounded-xl bg-surface-container-lowest p-2 flex items-center shadow-sm">
+<div class="w-1.5 h-full rounded-full bg-tertiary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">李文渊</span>
+<span class="font-label-sm text-[11px] text-secondary">次子</span>
+</div>
+</div>
+<div class="w-2 h-0.5 bg-secondary"></div>
+<div class="relative w-[80px] h-[62px] rounded-xl bg-surface-container-lowest p-2 flex items-center shadow-sm">
+<div class="w-1.5 h-full rounded-full bg-secondary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">林氏</span>
+<span class="font-label-sm text-[11px] text-secondary">配偶</span>
+</div>
+</div>
+</div>
+<div class="w-0.5 h-4 bg-secondary"></div>
+<div class="w-[212px] h-0.5 bg-secondary relative -ml-12">
+<span class="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+</div>
+</section>
+<!-- 第五世（当代族人，无第六世衍生线；女儿卡片右下角标注「入一代」） -->
+<section aria-label="第五世" class="flex justify-center items-start gap-2 w-full">
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-3.5 bg-secondary"></div>
+<div class="relative w-[94px] h-[66px] rounded-xl bg-surface-container-lowest p-2 flex items-center shadow-sm">
+<div class="w-1.5 h-full rounded-full bg-tertiary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">李承润</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">长子</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center" id="targetMeNode">
+<div class="w-0.5 h-3.5 bg-secondary"></div>
+<div class="relative w-[104px] h-[66px] rounded-xl bg-surface-container-lowest p-2 flex items-center shadow-md ring-2 ring-secondary">
+<div class="w-1.5 h-full rounded-full bg-tertiary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-lg text-[15px] text-on-surface font-bold truncate">李承泽</span>
+<span class="font-label-sm text-[11px] text-primary font-bold">次子</span>
+</div>
+<div class="absolute -top-2 -right-1.5 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container shadow-xs flex items-center">
+<span class="text-[11px] font-headline-sm font-bold leading-none">我</span>
+</div>
+</div>
+</div>
+<!-- 第五世女儿：朱砂竖条 + 右下角入一代，无下方连线或+N -->
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-3.5 bg-secondary"></div>
+<div class="relative w-[102px] h-[66px] rounded-xl bg-surface-container-lowest p-2 flex items-center shadow-sm">
+<div class="w-1.5 h-full rounded-full bg-primary mr-1.5 shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-[14px] text-on-surface font-semibold truncate">李嘉琳</span>
+<span class="font-label-sm text-[11px] text-primary">次女</span>
+</div>
+<span class="absolute bottom-1 right-1.5 text-[10px] text-outline font-label-sm">入一代</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- 右下角悬浮操作组 -->
+<div class="absolute right-3 bottom-3 z-30 flex items-center gap-2">
+<button aria-label="定位到我" class="h-10 px-3.5 rounded-full bg-primary text-on-primary shadow-md flex items-center gap-1.5 active:bg-primary-container active:scale-95 transition-all" id="locateMeBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">my_location</span>
+<span class="font-headline-sm text-label-sm tracking-wide">定位到我</span>
+</button>
+<div class="flex items-center rounded-full bg-surface-container-lowest/95 backdrop-blur-md shadow-md px-1 h-10">
+<button aria-label="放大族谱" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface hover:text-primary active:bg-surface-container transition-colors" id="zoomInBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<div class="w-px h-4 bg-surface-variant"></div>
+<button aria-label="缩小族谱" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface hover:text-primary active:bg-surface-container transition-colors" id="zoomOutBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const scrollCanvas = document.getElementById('scrollCanvas');
+    const locateMeBtn = document.getElementById('locateMeBtn');
+    const targetMeNode = document.getElementById('targetMeNode');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const searchInput = document.getElementById('genealogySearch');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    function focusOnMe(smooth = true) {
+      if (!scrollCanvas || !targetMeNode) return;
+      const containerWidth = scrollCanvas.clientWidth;
+      const targetOffset = targetMeNode.offsetLeft;
+      const targetWidth = targetMeNode.offsetWidth;
+      const scrollPos = targetOffset - (containerWidth / 2) + (targetWidth / 2);
+      scrollCanvas.scrollTo({ left: Math.max(0, scrollPos), behavior: smooth ? 'smooth' : 'auto' });
+    }
+
+    if (locateMeBtn) locateMeBtn.addEventListener('click', () => focusOnMe(true));
+
+    if (searchInput && clearSearchBtn) {
+      searchInput.addEventListener('input', (e) => {
+        clearSearchBtn.classList.toggle('hidden', e.target.value.trim().length === 0);
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        searchInput.focus();
+      });
+    }
+
+    let zoomLevel = 1;
+    if (zoomInBtn && zoomOutBtn && scrollCanvas) {
+      zoomInBtn.addEventListener('click', () => {
+        zoomLevel = Math.min(zoomLevel + 0.1, 1.2);
+        scrollCanvas.style.transform = `scale(${zoomLevel})`;
+        scrollCanvas.style.transformOrigin = 'top center';
+      });
+      zoomOutBtn.addEventListener('click', () => {
+        zoomLevel = Math.max(zoomLevel - 0.1, 0.85);
+        scrollCanvas.style.transform = `scale(${zoomLevel})`;
+        scrollCanvas.style.transformOrigin = 'top center';
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(184,147,90,0.08)]" data-active-classes="text-primary font-label-md"><div class="h-16 px-space-md grid grid-cols-4 items-center"><a class="flex flex-col items-center justify-center h-full min-h-[48px] text-on-surface-variant hover:text-primary transition-colors group" data-path="home" href="01_home.html"><span class="material-symbols-outlined text-[24px] leading-none mb-0.5">cottage</span><span class="font-label-md text-label-sm tracking-wider leading-tight">首页</span></a><a aria-current="page" class="flex flex-col items-center justify-center h-full min-h-[48px] text-primary font-label-md transition-colors group" data-path="genealogy" href="02_family_tree.html"><span class="material-symbols-outlined text-[24px] leading-none mb-0.5" style="font-variation-settings: 'FILL' 1;">account_tree</span><span class="font-label-md text-label-sm tracking-wider leading-tight">族谱</span></a><a class="flex flex-col items-center justify-center h-full min-h-[48px] text-on-surface-variant hover:text-primary transition-colors group" data-path="announcements" href="07_notice_list.html"><span class="material-symbols-outlined text-[24px] leading-none mb-0.5">campaign</span><span class="font-label-md text-label-sm tracking-wider leading-tight">通知</span></a><a class="flex flex-col items-center justify-center h-full min-h-[48px] text-on-surface-variant hover:text-primary transition-colors group" data-path="profile" href="13_profile.html"><span class="material-symbols-outlined text-[24px] leading-none mb-0.5">person</span><span class="font-label-md text-label-sm tracking-wider leading-tight">我的</span></a></div></nav></body></html>

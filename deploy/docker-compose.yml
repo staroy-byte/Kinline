@@ -1,0 +1,72 @@
+# 承脉 KinLine 单机部署：Nginx（含管理后台）+ 应用 + MySQL + Redis
+# 用法：cp .env.example .env 并填写，然后在 deploy 目录执行 docker compose up -d --build
+name: kinline
+
+services:
+  mysql:
+    image: mysql:8.0.40
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${KINLINE_DB_PASSWORD:?请在 .env 中设置}
+      MYSQL_DATABASE: kinline
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --lower-case-table-names=1
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 首次启动时按文件名顺序初始化：RuoYi 基础表 → 家谱业务表
+      - ../backend/script/sql/ry_vue_5.X.sql:/docker-entrypoint-initdb.d/01_ry_vue.sql:ro
+      - ../backend/script/sql/kinline.sql:/docker-entrypoint-initdb.d/02_kinline.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${KINLINE_DB_PASSWORD}"]
+      interval: 10s
+      retries: 10
+
+  redis:
+    image: redis:7.4.2-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${KINLINE_REDIS_PASSWORD:?请在 .env 中设置}", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      TZ: Asia/Shanghai
+      KINLINE_DB_HOST: mysql
+      KINLINE_DB_PASSWORD: ${KINLINE_DB_PASSWORD}
+      KINLINE_REDIS_HOST: redis
+      KINLINE_REDIS_PASSWORD: ${KINLINE_REDIS_PASSWORD}
+      KINLINE_JWT_SECRET: ${KINLINE_JWT_SECRET:?请在 .env 中设置}
+      KINLINE_MONITOR_PASSWORD: ${KINLINE_MONITOR_PASSWORD:?请在 .env 中设置}
+      KINLINE_WX_APPID: ${KINLINE_WX_APPID:-}
+      KINLINE_WX_SECRET: ${KINLINE_WX_SECRET:-}
+      KINLINE_WX_BIRTHDAY_TPL: ${KINLINE_WX_BIRTHDAY_TPL:-}
+    volumes:
+      - app-logs:/ruoyi/server/logs
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "${KINLINE_HTTP_PORT:-80}:80"
+
+volumes:
+  mysql-data:
+  redis-data:
+  app-logs:

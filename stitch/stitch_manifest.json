@@ -1,0 +1,169 @@
+{
+  "projectId": "2369434630370187274",
+  "projectTitle": "承脉 KinLine · 家谱小程序",
+  "projectUrl": "https://stitch.google.com/projects/2369434630370187274",
+  "designSystem": "assets/6500ef058c7f418981fe6ab277eb2bd0",
+  "round": "Round 2 (2026-12-05)",
+  "totalScreens": 13,
+  "extraPreviews": [
+    "09b_add_daughter.png"
+  ],
+  "screens": [
+    {
+      "order": 1,
+      "slug": "01_home",
+      "label": "01 · 首页（李氏家谱）",
+      "screenId": "3307faecad484268a507b12be4b08dda",
+      "htmlFile": "01_home.html",
+      "pngFile": "01_home.png",
+      "htmlRes": "projects/2369434630370187274/files/9290626554732330233",
+      "imgRes": "projects/2369434630370187274/files/9290626554732327419",
+      "width": 390,
+      "height": 1426
+    },
+    {
+      "order": 2,
+      "slug": "02_family_tree",
+      "label": "02 · 族谱树",
+      "screenId": "94eb101ae5954cccb90d9732b0d982c3",
+      "htmlFile": "02_family_tree.html",
+      "pngFile": "02_family_tree.png",
+      "htmlRes": "projects/2369434630370187274/files/11402852816056553623",
+      "imgRes": "projects/2369434630370187274/files/11402852816056557149",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "order": 3,
+      "slug": "03_person_living",
+      "label": "03 · 人物详情（在世族人）",
+      "screenId": "a5b659b02de64f46a91123ed79f453ac",
+      "htmlFile": "03_person_living.html",
+      "pngFile": "03_person_living.png",
+      "htmlRes": "projects/2369434630370187274/files/1033377015771615374",
+      "imgRes": "projects/2369434630370187274/files/1033377015771618196",
+      "width": 390,
+      "height": 1131
+    },
+    {
+      "order": 4,
+      "slug": "04_person_deceased",
+      "label": "04 · 人物详情（已故先人）",
+      "screenId": "06ea98bc86ae4d19a8c9df4ac6f2e0ed",
+      "htmlFile": "04_person_deceased.html",
+      "pngFile": "04_person_deceased.png",
+      "htmlRes": "projects/2369434630370187274/files/5193378872326863502",
+      "imgRes": "projects/2369434630370187274/files/5193378872326862616",
+      "width": 390,
+      "height": 2010
+    },
+    {
+      "order": 5,
+      "slug": "05_memorial",
+      "label": "05 · 缅怀追思",
+      "screenId": "2f6437871c9442629ee64f7bc6175e31",
+      "htmlFile": "05_memorial.html",
+      "pngFile": "05_memorial.png",
+      "htmlRes": "projects/2369434630370187274/files/16791555857575283052",
+      "imgRes": "projects/2369434630370187274/files/16791555857575282322",
+      "width": 390,
+      "height": 884
+    },
+    {
+      "order": 6,
+      "slug": "06_relationship_calc",
+      "label": "06 · 称谓计算",
+      "screenId": "efdac71a1b0c47e2adbdbc2d6212c4c3",
+      "htmlFile": "06_relationship_calc.html",
+      "pngFile": "06_relationship_calc.png",
+      "htmlRes": "projects/2369434630370187274/files/5582160835758922389",
+      "imgRes": "projects/2369434630370187274/files/5582160835758923295",
+      "width": 390,
+      "height": 1045
+    },
+    {
+      "order": 7,
+      "slug": "07_notice_list",
+      "label": "07 · 家族通知",
+      "screenId": "331f1168db824755a6025255ce848eae",
+      "htmlFile": "07_notice_list.html",
+      "pngFile": "07_notice_list.png",
+      "htmlRes": "projects/2369434630370187274/files/12647094634760973720",
+      "imgRes": "projects/2369434630370187274/files/12647094634760973658",
+      "width": 390,
+      "height": 1233
+    },
+    {
+      "order": 8,
+      "slug": "08_notice_detail",
+      "label": "08 · 通知详情",
+      "screenId": "4d55605844ea4bfcb6e3007a9b15c2f3",
+      "htmlFile": "08_notice_detail.html",
+      "pngFile": "08_notice_detail.png",
+      "htmlRes": "projects/2369434630370187274/files/15757799006350258647",
+      "imgRes": "projects/2369434630370187274/files/15757799006350261321",
+      "width": 390,
+      "height": 1865
+    },
+    {
+      "order": 9,
+      "slug": "09_add_relative",
+      "label": "09 · 添加亲属",
+      "screenId": "a6536be94ff84d3d8790a038af2e0864",
+      "htmlFile": "09_add_relative.html",
+      "pngFile": "09_add_relative.png",
+      "htmlRes": "projects/2369434630370187274/files/2925599110882175526",
+      "imgRes": "projects/2369434630370187274/files/2925599110882174152",
+      "width": 390,
+      "height": 1664
+    },
+    {
+      "order": 10,
+      "slug": "10_join_claim",
+      "label": "10 · 加入家谱",
+      "screenId": "7437b2184e4c4e8a9b76f0f11fed96dc",
+      "htmlFile": "10_join_claim.html",
+      "pngFile": "10_join_claim.png",
+      "htmlRes": "projects/2369434630370187274/files/4138830418967634631",
+      "imgRes": "projects/2369434630370187274/files/4138830418967637661",
+      "width": 390,
+      "height": 899
+    },
+    {
+      "order": 11,
+      "slug": "11_join_pending",
+      "label": "11 · 等待谱主审核",
+      "screenId": "67ee9ce7f0ba48adab1b2ec59b7d2ec4",
+      "htmlFile": "11_join_pending.html",
+      "pngFile": "11_join_pending.png",
+      "htmlRes": "projects/2369434630370187274/files/3560003602903285944",
+      "imgRes": "projects/2369434630370187274/files/3560003602903288338",
+      "width": 390,
+      "height": 936
+    },
+    {
+      "order": 12,
+      "slug": "12_audit_center",
+      "label": "12 · 审核中心",
+      "screenId": "156b32aae9ba49e683a3fb24c128b919",
+      "htmlFile": "12_audit_center.html",
+      "pngFile": "12_audit_center.png",
+      "htmlRes": "projects/2369434630370187274/files/3199998590916090024",
+      "imgRes": "projects/2369434630370187274/files/3199998590916090422",
+      "width": 390,
+      "height": 1520
+    },
+    {
+      "order": 13,
+      "slug": "13_profile",
+      "label": "13 · 我的",
+      "screenId": "286e8d5b490246609f909087eb99f12d",
+      "htmlFile": "13_profile.html",
+      "pngFile": "13_profile.png",
+      "htmlRes": "projects/2369434630370187274/files/2000927593439585337",
+      "imgRes": "projects/2369434630370187274/files/2000927593439587843",
+      "width": 390,
+      "height": 1041
+    }
+  ]
+}
