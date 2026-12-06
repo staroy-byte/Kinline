@@ -72,6 +72,10 @@ export interface Me {
   genealogy: GenealogyBrief;
   person?: PersonVO;
   pendingAudit: number;
+  /** 生日提醒订阅消息模板；服务器没配置时为空 */
+  birthdayTemplateId?: string;
+  /** 剩余可收到的提醒次数（每授权一次加一） */
+  reminderRemaining: number;
 }
 
 export interface UpcomingBirthday {
@@ -156,6 +160,7 @@ export const logout = () => request<void>({ url: "/kinline/app/auth/logout", met
 export const fetchMe = () => request<Me>({ url: "/kinline/app/me" });
 export const setBirthdayHidden = (hidden: boolean) =>
   request<void>({ url: `/kinline/app/me/birthday-hidden?hidden=${hidden}`, method: "PUT" });
+export const subscribeReminder = () => request<number>({ url: "/kinline/app/me/reminder-sub", method: "POST" });
 export const fetchHome = () => request<Home>({ url: "/kinline/app/home" });
 export const fetchTree = () => request<Tree>({ url: "/kinline/app/tree" });
 export const fetchPerson = (id: Id) => request<PersonDetail>({ url: `/kinline/app/person/${id}` });

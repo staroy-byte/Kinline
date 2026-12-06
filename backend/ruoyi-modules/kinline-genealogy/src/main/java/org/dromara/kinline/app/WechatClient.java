@@ -87,6 +87,37 @@ public class WechatClient {
         }
     }
 
+    /**
+     * 发送订阅消息。data 为「字段名 → 值」，如 thing1 → 李宗盛。返回 true 表示微信已受理。
+     */
+    public boolean sendSubscribe(String openid, String templateId, String page, Map<String, String> data) {
+        if (!configured() || StrUtil.hasBlank(openid, templateId) || openid.startsWith("dev_")) {
+            return false;
+        }
+        try {
+            Map<String, Object> wrapped = new java.util.LinkedHashMap<>();
+            data.forEach((k, v) -> wrapped.put(k, Map.of("value", v)));
+            String body = objectMapper.writeValueAsString(Map.of(
+                "touser", openid, "template_id", templateId, "page", page, "data", wrapped,
+                "miniprogram_state", "formal", "lang", "zh_CN"));
+            HttpResponse<String> resp = http.send(HttpRequest.newBuilder(
+                    URI.create(API + "/cgi-bin/message/subscribe/send?access_token=" + accessToken()))
+                .timeout(Duration.ofSeconds(8))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(body, StandardCharsets.UTF_8)).build(),
+                HttpResponse.BodyHandlers.ofString());
+            JsonNode node = objectMapper.readTree(resp.body());
+            int code = node.path("errcode").asInt(0);
+            if (code != 0) {
+                log.warn("订阅消息发送失败：errcode={} errmsg={}", code, node.path("errmsg").asText());
+            }
+            return code == 0;
+        } catch (Exception e) {
+            log.warn("订阅消息发送出错", e);
+            return false;
+        }
+    }
+
     private JsonNode get(String url) throws Exception {
         HttpResponse<String> resp = http.send(HttpRequest.newBuilder(URI.create(url))
             .timeout(Duration.ofSeconds(8)).GET().build(), HttpResponse.BodyHandlers.ofString());

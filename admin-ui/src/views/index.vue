@@ -85,6 +85,7 @@
           <div class="card recent">
             <div class="section-head">
               <span class="kl-section-title kl-serif">最近认领与修改记录</span>
+              <router-link to="/genealogy/audit" class="more">去审核 →</router-link>
             </div>
             <div v-for="r in data.recentRequests" :key="r.requestId" class="recent-row">
               <b>{{ r.submitter }}</b>
@@ -358,6 +359,11 @@ onMounted(load);
   .hint {
     font-size: 13px;
     color: #8f7d72;
+  }
+
+  .more {
+    font-size: 13px;
+    color: var(--kl-primary);
   }
 }
 

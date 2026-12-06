@@ -24,7 +24,8 @@ public final class AppVo {
 
     /** 当前族人 */
     public record Me(Long memberId, String joinStatus, String role, boolean owner,
-                     GenealogyBrief genealogy, PersonVo person, long pendingAudit) {
+                     GenealogyBrief genealogy, PersonVo person, long pendingAudit,
+                     String birthdayTemplateId, int reminderRemaining) {
     }
 
     public record UpcomingBirthday(Long personId, String name, int generation, String lunarText,

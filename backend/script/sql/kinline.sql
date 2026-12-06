@@ -292,3 +292,13 @@ insert into sys_menu values('20013', '人物修改',       '20010', '3', '', '',
 insert into sys_menu values('20014', '人物删除',       '20010', '4', '', '', '', 1, 0, 'F', '0', '0', 'kinline:person:remove',  '#', 103, 1, sysdate(), null, null, '');
 insert into sys_menu values('20015', '名录导出',       '20010', '5', '', '', '', 1, 0, 'F', '0', '0', 'kinline:person:export',  '#', 103, 1, sysdate(), null, null, '');
 insert into sys_menu values('20020', '家谱设置修改',   '20000', '9', '', '', '', 1, 0, 'F', '0', '0', 'kinline:genealogy:edit', '#', 103, 1, sysdate(), null, null, '评论开关等家谱级设置');
+
+-- 家谱管理的其余页面
+insert into sys_menu values('20030', '家谱基础信息',   '20000', '0', 'info',    'kinline/genealogy/index', '', 1, 0, 'C', '0', '0', 'kinline:genealogy:query', 'education', 103, 1, sysdate(), null, null, '家谱基础信息与生日提醒');
+insert into sys_menu values('20040', '认领与修改审核', '20000', '2', 'audit',   'kinline/audit/index',     '', 1, 0, 'C', '0', '0', 'kinline:audit:list',      'checkbox',  103, 1, sysdate(), null, null, '族人加入与资料修改审核');
+insert into sys_menu values('20041', '审核操作',       '20040', '1', '', '', '', 1, 0, 'F', '0', '0', 'kinline:audit:review',    '#', 103, 1, sysdate(), null, null, '');
+insert into sys_menu values('20050', '通知与追思管理', '20000', '3', 'content', 'kinline/content/index',   '', 1, 0, 'C', '0', '0', 'kinline:content:list',    'message',   103, 1, sysdate(), null, null, '家族通知、评论、追思寄语');
+insert into sys_menu values('20051', '发布通知',       '20050', '1', '', '', '', 1, 0, 'F', '0', '0', 'kinline:content:edit',    '#', 103, 1, sysdate(), null, null, '');
+insert into sys_menu values('20052', '删除内容',       '20050', '2', '', '', '', 1, 0, 'F', '0', '0', 'kinline:content:remove',  '#', 103, 1, sysdate(), null, null, '');
+insert into sys_menu values('20060', '修订日志回滚',   '20000', '4', 'log',     'kinline/log/index',       '', 1, 0, 'C', '0', '0', 'kinline:log:list',        'log',       103, 1, sysdate(), null, null, '修订日志与回滚');
+insert into sys_menu values('20061', '回滚',           '20060', '1', '', '', '', 1, 0, 'F', '0', '0', 'kinline:log:rollback',    '#', 103, 1, sysdate(), null, null, '');

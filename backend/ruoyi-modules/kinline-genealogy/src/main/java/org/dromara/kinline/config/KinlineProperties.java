@@ -37,5 +37,12 @@ public class KinlineProperties {
         private String cron = "0 0 8 * * ?";
         /** 提前几天提醒，默认前 1 天和当天 */
         private List<Integer> daysBefore = List.of(1, 0);
+        /**
+         * 订阅消息模板里的字段名。按客户在微信公众平台选用的模板填写，
+         * 例如「生日提醒」模板常见为 thing1 寿星、date2 生日日期、thing3 备注。
+         */
+        private String fieldName = "thing1";
+        private String fieldDate = "date2";
+        private String fieldRemark = "thing3";
     }
 }

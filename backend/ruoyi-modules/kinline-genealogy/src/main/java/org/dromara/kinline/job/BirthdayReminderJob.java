@@ -2,32 +2,29 @@ package org.dromara.kinline.job;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.dromara.kinline.config.KinlineProperties;
+import org.dromara.kinline.service.impl.BirthdayReminderServiceImpl;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
+
 /**
- * 农历生日提醒。
- * <p>
- * 待实现的流程：
- * <ol>
- *     <li>查出所有在世、有农历生日、未隐藏生日的人物；</li>
- *     <li>用 {@link org.dromara.kinline.util.LunarBirthdayUtils} 算出今年生日的公历日期，
- *         按 days-before（默认前 1 天和当天）筛出今天要提醒的人；</li>
- *     <li>收件人为寿星的父母、祖父母、子女、孙辈中已加入家谱的成员；</li>
- *     <li>扣减 gen_reminder_sub 的订阅额度后发送微信订阅消息，额度为 0 的跳过（首页「近期生日」兜底）。</li>
- * </ol>
+ * 农历生日提醒定时任务（默认每天 08:00）。具体规则见 {@link BirthdayReminderServiceImpl}。
+ * 同一天重复执行不会重复发送（Redis 去重）。
  */
 @Slf4j
 @Component
 @RequiredArgsConstructor
 public class BirthdayReminderJob {
 
-    private final KinlineProperties properties;
+    private final BirthdayReminderServiceImpl reminderService;
 
     @Scheduled(cron = "${kinline.birthday-reminder.cron:0 0 8 * * ?}")
     public void run() {
-        // TODO 实现生日提醒推送
-        log.info("生日提醒任务触发，提前天数 {}（尚未实现推送）", properties.getBirthdayReminder().getDaysBefore());
+        try {
+            reminderService.run(LocalDate.now());
+        } catch (Exception e) {
+            log.error("生日提醒任务执行失败", e);
+        }
     }
 }

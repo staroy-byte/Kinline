@@ -83,6 +83,27 @@ public class GenealogyAdminServiceImpl implements IGenealogyAdminService {
             .eq(GenGenealogy::getGenealogyId, g.getGenealogyId()));
     }
 
+    @Override
+    public void updateGenealogy(org.dromara.kinline.domain.bo.GenealogyForm form) {
+        GenealogyContext ctx = loadContext();
+        if (StrUtil.isBlank(form.name()) || StrUtil.isBlank(form.surname())) {
+            throw new ServiceException("姓氏和谱名不能为空");
+        }
+        if (form.founderPersonId() != null && !ctx.byId.containsKey(form.founderPersonId())) {
+            throw new ServiceException("所选始祖不在本谱中");
+        }
+        genealogyMapper.update(null, Wrappers.<GenGenealogy>lambdaUpdate()
+            .set(GenGenealogy::getSurname, form.surname().trim())
+            .set(GenGenealogy::getName, form.name().trim())
+            .set(GenGenealogy::getHallName, StrUtil.emptyToNull(StrUtil.trim(form.hallName())))
+            .set(GenGenealogy::getAncestralHome, StrUtil.emptyToNull(StrUtil.trim(form.ancestralHome())))
+            .set(GenGenealogy::getFounderPersonId, form.founderPersonId())
+            .set(GenGenealogy::getPreface, StrUtil.emptyToNull(form.preface()))
+            .set(GenGenealogy::getFamilyMotto, StrUtil.emptyToNull(form.familyMotto()))
+            .set(GenGenealogy::getCommentEnabled, !Boolean.FALSE.equals(form.commentEnabled()))
+            .eq(GenGenealogy::getGenealogyId, ctx.genealogy.getGenealogyId()));
+    }
+
     private GenealogyContext loadContext() {
         return contextLoader.load();
     }

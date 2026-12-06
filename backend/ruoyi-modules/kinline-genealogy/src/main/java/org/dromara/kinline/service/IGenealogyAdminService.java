@@ -22,6 +22,9 @@ public interface IGenealogyAdminService {
 
     void setCommentEnabled(boolean enabled);
 
+    /** 修改家谱基础信息 */
+    void updateGenealogy(org.dromara.kinline.domain.bo.GenealogyForm form);
+
     DashboardVo dashboard();
 
     TableDataInfo<PersonVo> pagePersons(PersonQuery query, PageQuery pageQuery);

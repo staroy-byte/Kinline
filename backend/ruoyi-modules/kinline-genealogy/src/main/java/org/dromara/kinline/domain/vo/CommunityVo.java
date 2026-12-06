@@ -43,4 +43,14 @@ public final class CommunityVo {
 
     public record BlessingForm(String type, String message) {
     }
+
+    // ---------- 后台 ----------
+
+    public record AdminNotice(Long postId, String title, String content, String authorName, int likeCount,
+                              int commentCount, String createTime) {
+    }
+
+    public record AdminBlessing(Long blessingId, Long personId, String personName, String type, String message,
+                                String authorName, String createTime) {
+    }
 }

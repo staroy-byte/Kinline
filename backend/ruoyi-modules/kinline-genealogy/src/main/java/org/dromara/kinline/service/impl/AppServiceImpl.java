@@ -65,6 +65,7 @@ public class AppServiceImpl {
     private final GenChangeRequestMapper changeRequestMapper;
     private final KinlineProperties properties;
     private final ObjectMapper objectMapper;
+    private final BirthdayReminderServiceImpl reminderService;
 
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
 
@@ -191,8 +192,9 @@ public class AppServiceImpl {
                 + changeRequestMapper.selectCount(Wrappers.<GenChangeRequest>lambdaQuery()
                 .eq(GenChangeRequest::getGenealogyId, gid).eq(GenChangeRequest::getStatus, "pending"));
         }
+        String tpl = properties.getWechat().getBirthdayTemplateId();
         return new AppVo.Me(member.getMemberId(), member.getJoinStatus(), member.getRole(), owner,
-            brief(ctx), person, pending);
+            brief(ctx), person, pending, StrUtil.emptyToNull(tpl), reminderService.remaining(member));
     }
 
     /** 隐藏 / 公开我的生日（隐藏后不出现在「近期生日」，也不推送提醒） */

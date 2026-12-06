@@ -45,8 +45,9 @@
         <view class="set-text">
           <view class="set-title serif">生日提醒</view>
           <view class="set-sub">直系亲属农历生日前 1 天和当天，通过微信提醒你</view>
+          <view v-if="me.reminderRemaining > 0" class="set-quota">还可收到 {{ me.reminderRemaining }} 次提醒，点右侧可继续增加</view>
         </view>
-        <switch :checked="false" color="#A23B2C" disabled @tap="remindTip" />
+        <switch :key="remindKey" :checked="me.reminderRemaining > 0" color="#A23B2C" @change="onRemindSwitch" />
       </view>
       <view class="set-row">
         <view class="set-icon red">隐</view>
@@ -93,11 +94,12 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { onLoad, onPullDownRefresh, onShow } from "@dcloudio/uni-app";
-import { fetchMe, setBirthdayHidden, logout, type Id, type Me } from "@/api/app";
+import { fetchMe, setBirthdayHidden, logout, subscribeReminder, type Id, type Me } from "@/api/app";
 import { appReady, clearToken } from "@/utils/auth";
 import { clearFamilyCache, genLabel } from "@/utils/family";
 
 const me = ref<Me>();
+const remindKey = ref(0);
 
 async function load() {
   await appReady;
@@ -124,7 +126,36 @@ async function toggleHidden(e: any) {
   uni.showToast({ title: hidden ? "已隐藏生日" : "已公开生日", icon: "none" });
 }
 
-const remindTip = () => uni.showToast({ title: "生日提醒需要微信订阅授权，正式上线后开放", icon: "none" });
+/**
+ * 微信订阅消息是一次性的：每授权一次，可以收到一条提醒。
+ * 所以开关每次点亮都去请求一次授权，并把次数累计到服务器。
+ */
+async function onRemindSwitch() {
+  if (!me.value) return;
+  const tpl = me.value.birthdayTemplateId;
+  // 开关的显示以服务器次数为准：重新渲染一次，撤销用户这次拨动
+  remindKey.value++;
+  if (!tpl) {
+    uni.showToast({ title: "服务器还没有配置生日提醒模板，请联系谱主", icon: "none" });
+    return;
+  }
+  // #ifdef MP-WEIXIN
+  try {
+    const res: any = await uni.requestSubscribeMessage({ tmplIds: [tpl] } as any);
+    if (res[tpl] === "accept") {
+      me.value.reminderRemaining = await subscribeReminder();
+      uni.showToast({ title: "已开启，生日前会提醒你", icon: "none" });
+    } else {
+      uni.showToast({ title: "没有授权，无法发送提醒", icon: "none" });
+    }
+  } catch {
+    uni.showToast({ title: "授权失败，请稍后重试", icon: "none" });
+  }
+  // #endif
+  // #ifndef MP-WEIXIN
+  uni.showToast({ title: "请在微信小程序中开启生日提醒", icon: "none" });
+  // #endif
+}
 const goAudit = () => uni.navigateTo({ url: "/pages/audit/index" });
 const goChanges = () => uni.navigateTo({ url: "/pages/changes/index" });
 const showInfo = (title: string, content: string) => uni.showModal({ title, content, showCancel: false, confirmText: "知道了" });
@@ -293,6 +324,12 @@ async function doLogout() {
 .set-sub {
   font-size: 24rpx;
   color: $kl-ink-2;
+}
+
+.set-quota {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #85602a;
 }
 
 .chev {

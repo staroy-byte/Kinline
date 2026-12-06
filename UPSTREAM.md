@@ -16,6 +16,7 @@
 - 关闭多租户（`tenant.enable: false`），承脉只服务一个家族。
 - 数据库、Redis、JWT 密钥、actuator 密码、微信小程序参数改为环境变量（`KINLINE_*`）。
 - 新增 `ruoyi-modules/kinline-genealogy` 家谱业务模块和 `script/sql/kinline.sql`。
+- 登录欢迎语改为「欢迎登录承脉管理后台」（`AuthController`）。
 - `ry_vue_5.X.sql` 开头加了 `SET NAMES utf8mb4;`，否则 MySQL 容器初始化时中文数据会报 Data too long。
 
 管理后台：只改了标题。

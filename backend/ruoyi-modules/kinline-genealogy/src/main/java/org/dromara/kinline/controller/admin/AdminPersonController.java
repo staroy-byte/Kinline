@@ -15,7 +15,9 @@ import org.dromara.kinline.domain.bo.PersonForm;
 import org.dromara.kinline.domain.bo.PersonQuery;
 import org.dromara.kinline.domain.vo.PersonExportVo;
 import org.dromara.kinline.domain.vo.PersonVo;
+import org.dromara.common.satoken.utils.LoginHelper;
 import org.dromara.kinline.service.IGenealogyAdminService;
+import org.dromara.kinline.service.impl.MembershipServiceImpl;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -41,6 +43,7 @@ import java.util.Map;
 public class AdminPersonController extends BaseController {
 
     private final IGenealogyAdminService adminService;
+    private final MembershipServiceImpl membershipService;
 
     @SaCheckPermission("kinline:person:list")
     @GetMapping("/list")
@@ -77,7 +80,7 @@ public class AdminPersonController extends BaseController {
     @PostMapping
     public R<Long> add(@Validated @RequestBody PersonForm form) {
         form.setPersonId(null);
-        return R.ok(adminService.savePerson(form));
+        return R.ok(membershipService.adminSavePerson(LoginHelper.getUsername(), form));
     }
 
     @SaCheckPermission("kinline:person:edit")
@@ -87,14 +90,14 @@ public class AdminPersonController extends BaseController {
         if (form.getPersonId() == null) {
             return R.fail("缺少人物 ID");
         }
-        return R.ok(adminService.savePerson(form));
+        return R.ok(membershipService.adminSavePerson(LoginHelper.getUsername(), form));
     }
 
     @SaCheckPermission("kinline:person:remove")
     @Log(title = "人物管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{personIds}")
     public R<Void> remove(@NotEmpty(message = "请选择人物") @PathVariable Long[] personIds) {
-        adminService.removePersons(Arrays.asList(personIds));
+        membershipService.adminRemovePersons(LoginHelper.getUsername(), Arrays.asList(personIds));
         return R.ok();
     }
 

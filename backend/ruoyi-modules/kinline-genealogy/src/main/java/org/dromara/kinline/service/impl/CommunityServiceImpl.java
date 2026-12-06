@@ -65,6 +65,10 @@ public class CommunityServiceImpl {
     }
 
     private static CommunityVo.Author authorOf(Map<Long, CommunityVo.Author> map, Long memberId) {
+        if (memberId == null) {
+            // 后台发布的通知没有成员作者，按谱主显示
+            return new CommunityVo.Author(null, null, "谱主", null, true);
+        }
         CommunityVo.Author a = map.get(memberId);
         return a != null ? a : new CommunityVo.Author(memberId, null, "族人", null, false);
     }
@@ -312,5 +316,86 @@ public class CommunityServiceImpl {
             throw new ServiceException("只能删除自己的寄语");
         }
         blessingMapper.deleteById(blessingId);
+    }
+
+    // ---------------- 后台管理 ----------------
+
+    public org.dromara.common.mybatis.core.page.TableDataInfo<CommunityVo.AdminNotice> adminNotices(
+        org.dromara.common.mybatis.core.page.PageQuery pageQuery) {
+        GenealogyContext ctx = contextLoader.load();
+        Page<GenPost> page = postMapper.selectPage(pageQuery.build(), Wrappers.<GenPost>lambdaQuery()
+            .eq(GenPost::getGenealogyId, ctx.genealogy.getGenealogyId()).orderByDesc(GenPost::getCreateTime));
+        Map<Long, CommunityVo.Author> authors = authors(ctx);
+        var data = org.dromara.common.mybatis.core.page.TableDataInfo.build(page.getRecords().stream()
+            .map(p -> new CommunityVo.AdminNotice(p.getPostId(), p.getTitle(), p.getContent(),
+                authorOf(authors, p.getAuthorMemberId()).name(), nz(p.getLikeCount()), nz(p.getCommentCount()),
+                fmt(p.getCreateTime()))).toList());
+        data.setTotal(page.getTotal());
+        return data;
+    }
+
+    /** 后台以谱主名义发布通知 */
+    public Long adminPublish(CommunityVo.NoticeForm form) {
+        String title = StrUtil.trim(form.title());
+        String content = StrUtil.trim(form.content());
+        if (StrUtil.isBlank(title) || title.length() > 60 || StrUtil.isBlank(content) || content.length() > 5000) {
+            throw new ServiceException("标题不超过 60 字、正文不超过 5000 字，且都不能为空");
+        }
+        GenPost p = new GenPost();
+        p.setGenealogyId(contextLoader.requireGenealogy().getGenealogyId());
+        p.setTitle(title);
+        p.setContent(content);
+        p.setAuditStatus("approved");
+        p.setLikeCount(0);
+        p.setCommentCount(0);
+        postMapper.insert(p);
+        return p.getPostId();
+    }
+
+    public void adminDeleteNotice(Long postId) {
+        requirePost(contextLoader.load(), postId);
+        postMapper.deleteById(postId);
+    }
+
+    public List<CommunityVo.CommentItem> adminComments(Long postId) {
+        GenealogyContext ctx = contextLoader.load();
+        requirePost(ctx, postId);
+        Map<Long, CommunityVo.Author> authors = authors(ctx);
+        return commentMapper.selectList(Wrappers.<GenComment>lambdaQuery()
+                .eq(GenComment::getPostId, postId).orderByAsc(GenComment::getCreateTime))
+            .stream().map(c -> new CommunityVo.CommentItem(c.getCommentId(), c.getContent(),
+                authorOf(authors, c.getMemberId()), fmt(c.getCreateTime()), false)).toList();
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public void adminDeleteComment(Long commentId) {
+        GenComment c = commentMapper.selectById(commentId);
+        if (c == null) {
+            throw new ServiceException("评论不存在");
+        }
+        commentMapper.deleteById(commentId);
+        refreshCommentCount(c.getPostId());
+    }
+
+    public org.dromara.common.mybatis.core.page.TableDataInfo<CommunityVo.AdminBlessing> adminBlessings(
+        org.dromara.common.mybatis.core.page.PageQuery pageQuery, String type) {
+        GenealogyContext ctx = contextLoader.load();
+        Page<GenBlessing> page = blessingMapper.selectPage(pageQuery.build(), Wrappers.<GenBlessing>lambdaQuery()
+            .eq(GenBlessing::getGenealogyId, ctx.genealogy.getGenealogyId())
+            .eq(StrUtil.isNotBlank(type), GenBlessing::getBlessingType, type)
+            .orderByDesc(GenBlessing::getCreateTime));
+        Map<Long, CommunityVo.Author> authors = authors(ctx);
+        var data = org.dromara.common.mybatis.core.page.TableDataInfo.build(page.getRecords().stream()
+            .map(b -> new CommunityVo.AdminBlessing(b.getBlessingId(), b.getPersonId(), ctx.nameOf(b.getPersonId()),
+                b.getBlessingType(), b.getMessage(), authorOf(authors, b.getMemberId()).name(), fmt(b.getCreateTime())))
+            .toList());
+        data.setTotal(page.getTotal());
+        return data;
+    }
+
+    public void adminDeleteBlessing(Long blessingId) {
+        if (blessingMapper.deleteById(blessingId) == 0) {
+            throw new ServiceException("记录不存在");
+        }
     }
 }

@@ -363,6 +363,11 @@ public class MembershipServiceImpl {
 
     public MembershipVo.AuditOverview auditOverview(GenMember me) {
         requireOwner(me);
+        return auditOverview();
+    }
+
+    /** 审核概览（后台管理员直接调用，不经谱主校验） */
+    public MembershipVo.AuditOverview auditOverview() {
         GenealogyContext ctx = contextLoader.load();
         Long gid = ctx.genealogy.getGenealogyId();
         Map<Long, GenMember> members = memberMapper.selectList(Wrappers.<GenMember>lambdaQuery().eq(GenMember::getGenealogyId, gid))
@@ -415,8 +420,23 @@ public class MembershipServiceImpl {
     @Transactional(rollbackFor = Exception.class)
     public void reviewJoin(GenMember owner, Long memberId, MembershipVo.ReviewForm form) {
         requireOwner(owner);
+        doReviewJoin(owner, memberId, form);
+    }
+
+    /** 后台管理员审核加入申请；审核人记在说明里 */
+    @Transactional(rollbackFor = Exception.class)
+    public void reviewJoinByAdmin(String adminName, Long memberId, MembershipVo.ReviewForm form) {
+        doReviewJoin(null, memberId, new MembershipVo.ReviewForm(form.approve(), adminNote(adminName, form.comment())));
+    }
+
+    private static String adminNote(String adminName, String comment) {
+        return "[后台 " + adminName + "] " + StrUtil.nullToEmpty(comment);
+    }
+
+    private void doReviewJoin(GenMember owner, Long memberId, MembershipVo.ReviewForm form) {
+        Long gid = contextLoader.requireGenealogy().getGenealogyId();
         GenMember m = memberMapper.selectById(memberId);
-        if (m == null || !Objects.equals(m.getGenealogyId(), owner.getGenealogyId()) || !PENDING.equals(m.getJoinStatus())) {
+        if (m == null || !Objects.equals(m.getGenealogyId(), gid) || !PENDING.equals(m.getJoinStatus())) {
             throw new ServiceException("申请不存在或已处理");
         }
         if (form.approve()) {
@@ -470,11 +490,21 @@ public class MembershipServiceImpl {
     @Transactional(rollbackFor = Exception.class)
     public void reviewChange(GenMember owner, Long requestId, MembershipVo.ReviewForm form) {
         requireOwner(owner);
+        applyChange(owner, requirePendingChange(requestId), form.approve(), form.comment());
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public void reviewChangeByAdmin(String adminName, Long requestId, MembershipVo.ReviewForm form) {
+        applyChange(null, requirePendingChange(requestId), form.approve(), adminNote(adminName, form.comment()));
+    }
+
+    private GenChangeRequest requirePendingChange(Long requestId) {
         GenChangeRequest req = changeRequestMapper.selectById(requestId);
-        if (req == null || !Objects.equals(req.getGenealogyId(), owner.getGenealogyId()) || !PENDING.equals(req.getStatus())) {
+        if (req == null || !Objects.equals(req.getGenealogyId(), contextLoader.requireGenealogy().getGenealogyId())
+            || !PENDING.equals(req.getStatus())) {
             throw new ServiceException("申请不存在或已处理");
         }
-        applyChange(owner, req, form.approve(), form.comment());
+        return req;
     }
 
     private void applyChange(GenMember reviewer, GenChangeRequest req, boolean approve, String comment) {
@@ -485,7 +515,7 @@ public class MembershipServiceImpl {
             }
         }
         req.setStatus(approve ? APPROVED : REJECTED);
-        req.setReviewerMemberId(reviewer.getMemberId());
+        req.setReviewerMemberId(reviewer == null ? null : reviewer.getMemberId());
         req.setReviewComment(StrUtil.maxLength(StrUtil.nullToEmpty(comment), 200));
         req.setReviewedTime(new Date());
         changeRequestMapper.updateById(req);
@@ -614,6 +644,166 @@ public class MembershipServiceImpl {
         auditLogMapper.insert(l);
     }
 
+    // ================= 修订日志与回滚（后台） =================
+
+    private static final Map<String, String> ACTION_TEXT = Map.of(
+        "insert", "新增人物", "update", "修改资料", "delete", "删除人物",
+        "approve", "通过加入", "reject", "拒绝加入", "rollback", "回滚");
+
+    public org.dromara.common.mybatis.core.page.TableDataInfo<MembershipVo.AuditLogItem> auditLogs(
+        org.dromara.common.mybatis.core.page.PageQuery pageQuery, String action) {
+        GenealogyContext ctx = contextLoader.load();
+        Long gid = ctx.genealogy.getGenealogyId();
+        com.baomidou.mybatisplus.extension.plugins.pagination.Page<GenAuditLog> page = auditLogMapper.selectPage(pageQuery.build(),
+            Wrappers.<GenAuditLog>lambdaQuery().eq(GenAuditLog::getGenealogyId, gid)
+                .eq(StrUtil.isNotBlank(action), GenAuditLog::getAction, action)
+                .orderByDesc(GenAuditLog::getLogId));
+        Map<Long, GenMember> members = memberMapper.selectList(Wrappers.<GenMember>lambdaQuery().eq(GenMember::getGenealogyId, gid))
+            .stream().collect(Collectors.toMap(GenMember::getMemberId, m -> m));
+        Set<Long> rolledBack = auditLogMapper.selectList(Wrappers.<GenAuditLog>lambdaQuery()
+                .eq(GenAuditLog::getGenealogyId, gid).eq(GenAuditLog::getAction, "rollback"))
+            .stream().map(l -> readMap(l.getAfterSnapshot()).get("rollbackOf"))
+            .filter(Objects::nonNull).map(o -> Long.valueOf(o.toString())).collect(Collectors.toSet());
+        List<MembershipVo.AuditLogItem> rows = page.getRecords().stream().map(l -> {
+            GenMember op = l.getOperatorMemberId() == null ? null : members.get(l.getOperatorMemberId());
+            String operator = op == null ? "后台 / 系统"
+                : op.getPersonId() != null ? ctx.nameOf(op.getPersonId()) : StrUtil.blankToDefault(op.getNickname(), "族人");
+            Map<String, Object> before = readMap(l.getBeforeSnapshot());
+            Map<String, Object> after = readMap(l.getAfterSnapshot());
+            String target;
+            List<DiffLine> lines = new ArrayList<>();
+            if ("gen_member".equals(l.getTargetTable())) {
+                GenMember m = members.get(l.getTargetId());
+                target = m == null ? "成员" : StrUtil.blankToDefault(m.getNickname(), "微信用户");
+                if (after.get("comment") != null && StrUtil.isNotBlank(after.get("comment").toString())) {
+                    lines.add(new DiffLine("说明", null, after.get("comment").toString()));
+                }
+            } else {
+                target = ctx.byId.containsKey(l.getTargetId()) ? ctx.nameOf(l.getTargetId())
+                    : StrUtil.blankToDefault((String) after.getOrDefault("name", before.get("name")), "（已删除）");
+                if ("update".equals(l.getAction()) || "rollback".equals(l.getAction())) {
+                    Map<String, Object> shown = new LinkedHashMap<>(after);
+                    shown.remove("rollbackOf");
+                    lines.addAll(updateLines(new ChangeItem("update", null, shown, before)));
+                } else if ("insert".equals(l.getAction()) && after.get("name") != null) {
+                    lines.add(new DiffLine("姓名", null, after.get("name").toString()));
+                }
+            }
+            boolean done = rolledBack.contains(l.getLogId());
+            boolean can = !done && "gen_person".equals(l.getTargetTable())
+                && ("update".equals(l.getAction()) || "insert".equals(l.getAction()));
+            return new MembershipVo.AuditLogItem(l.getLogId(), fmt(l.getCreateTime()), operator, target, l.getAction(),
+                ACTION_TEXT.getOrDefault(l.getAction(), l.getAction()), lines, can, done, l.getChangeRequestId());
+        }).toList();
+        org.dromara.common.mybatis.core.page.TableDataInfo<MembershipVo.AuditLogItem> data =
+            org.dromara.common.mybatis.core.page.TableDataInfo.build(rows);
+        data.setTotal(page.getTotal());
+        return data;
+    }
+
+    /**
+     * 回滚一条修订：修改资料 → 把字段改回原值；新增人物 → 删除该人物（有子女或已被认领时不允许）。
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public void rollback(String adminName, Long logId) {
+        GenAuditLog l = auditLogMapper.selectById(logId);
+        Long gid = contextLoader.requireGenealogy().getGenealogyId();
+        if (l == null || !Objects.equals(l.getGenealogyId(), gid) || !"gen_person".equals(l.getTargetTable())) {
+            throw new ServiceException("这条记录不能回滚");
+        }
+        boolean done = auditLogMapper.selectList(Wrappers.<GenAuditLog>lambdaQuery()
+                .eq(GenAuditLog::getGenealogyId, gid).eq(GenAuditLog::getAction, "rollback")
+                .eq(GenAuditLog::getTargetId, l.getTargetId()))
+            .stream().anyMatch(r -> String.valueOf(logId).equals(String.valueOf(readMap(r.getAfterSnapshot()).get("rollbackOf"))));
+        if (done) {
+            throw new ServiceException("这条记录已经回滚过了");
+        }
+        Map<String, Object> marker = new LinkedHashMap<>();
+        marker.put("rollbackOf", logId);
+        marker.put("by", adminName);
+        if ("update".equals(l.getAction())) {
+            Map<String, Object> before = readMap(l.getBeforeSnapshot());
+            if (before.isEmpty()) {
+                throw new ServiceException("缺少修改前的数据，无法回滚");
+            }
+            PersonForm form = toForm(adminService.getPerson(l.getTargetId()));
+            Map<String, Object> restore = new LinkedHashMap<>();
+            before.forEach((k, v) -> {
+                if (FIELD_LABELS.containsKey(k)) {
+                    restore.put(k, v);
+                }
+            });
+            merge(form, restore);
+            adminService.savePerson(form);
+            Map<String, Object> after = new LinkedHashMap<>(restore);
+            after.putAll(marker);
+            log(null, "gen_person", l.getTargetId(), "rollback", readMap(l.getAfterSnapshot()), after, l.getChangeRequestId());
+        } else if ("insert".equals(l.getAction())) {
+            PersonVo p = adminService.getPerson(l.getTargetId());
+            adminService.removePersons(List.of(l.getTargetId()));
+            Map<String, Object> after = new LinkedHashMap<>(marker);
+            after.put("name", p.getName());
+            log(null, "gen_person", l.getTargetId(), "rollback", null, after, l.getChangeRequestId());
+        } else {
+            throw new ServiceException("这条记录不能回滚");
+        }
+    }
+
+    /** 后台「人物与成员管理」的新增 / 修改，同时记入修订日志 */
+    @Transactional(rollbackFor = Exception.class)
+    @SuppressWarnings("unchecked")
+    public Long adminSavePerson(String adminName, PersonForm form) {
+        if (form.getPersonId() == null) {
+            Long id = adminService.savePerson(form);
+            log(null, "gen_person", id, "insert", null, Map.of("name", form.getName(), "by", adminName), null);
+            return id;
+        }
+        Map<String, Object> before = objectMapper.convertValue(adminService.getPerson(form.getPersonId()), Map.class);
+        Long id = adminService.savePerson(form);
+        Map<String, Object> after = objectMapper.convertValue(adminService.getPerson(id), Map.class);
+        Map<String, Object> b = new LinkedHashMap<>();
+        Map<String, Object> a = new LinkedHashMap<>();
+        FIELD_LABELS.keySet().forEach(k -> {
+            if (!Objects.equals(String.valueOf(before.get(k)), String.valueOf(after.get(k)))) {
+                b.put(k, before.get(k));
+                a.put(k, after.get(k));
+            }
+        });
+        if (!a.isEmpty()) {
+            log(null, "gen_person", id, "update", b, a, null);
+        }
+        return id;
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public void adminRemovePersons(String adminName, List<Long> ids) {
+        List<String> names = ids.stream().map(i -> {
+            try {
+                return adminService.getPerson(i).getName();
+            } catch (ServiceException e) {
+                return null;
+            }
+        }).toList();
+        adminService.removePersons(ids);
+        for (int i = 0; i < ids.size(); i++) {
+            if (names.get(i) != null) {
+                log(null, "gen_person", ids.get(i), "delete", Map.of("name", names.get(i)), Map.of("by", adminName), null);
+            }
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> readMap(String json) {
+        if (StrUtil.isBlank(json)) {
+            return Map.of();
+        }
+        try {
+            return objectMapper.readValue(json, Map.class);
+        } catch (Exception e) {
+            return Map.of();
+        }
+    }
+
     // ================= 摘要 =================
 
     private MembershipVo.ChangeSummary summarize(GenealogyContext ctx, GenChangeRequest r, Map<Long, GenMember> members) {
@@ -660,6 +850,10 @@ public class MembershipServiceImpl {
         boolean lunarDone = false;
         for (String k : after.keySet()) {
             String label = FIELD_LABELS.get(k);
+            if (label == null) {
+                // rollbackOf、by 等内部标记不展示
+                continue;
+            }
             if ("农历生辰".equals(label)) {
                 if (lunarDone) {
                     continue;

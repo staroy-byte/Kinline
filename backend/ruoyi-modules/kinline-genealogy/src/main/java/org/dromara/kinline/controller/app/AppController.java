@@ -5,8 +5,10 @@ import org.dromara.common.core.domain.R;
 import org.dromara.kinline.app.AppStp;
 import org.dromara.kinline.domain.vo.AppVo;
 import org.dromara.kinline.service.impl.AppServiceImpl;
+import org.dromara.kinline.service.impl.BirthdayReminderServiceImpl;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -21,6 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AppController {
 
     private final AppServiceImpl appService;
+    private final BirthdayReminderServiceImpl reminderService;
 
     /**
      * 当前族人（未通过审核也能访问，用于判断跳转）
@@ -37,6 +40,14 @@ public class AppController {
     public R<Void> setBirthdayHidden(@RequestParam boolean hidden) {
         appService.setBirthdayHidden(AppStp.currentMember(), hidden);
         return R.ok();
+    }
+
+    /**
+     * 族人在小程序里同意一次生日提醒订阅，返回剩余可提醒次数
+     */
+    @PostMapping("/me/reminder-sub")
+    public R<Integer> subscribeReminder() {
+        return R.ok(reminderService.subscribe(AppStp.currentMember()));
     }
 
     /**

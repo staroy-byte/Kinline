@@ -66,4 +66,11 @@ public final class MembershipVo {
 
     public record ReviewForm(boolean approve, String comment) {
     }
+
+    // ---------------- 修订日志 ----------------
+
+    public record AuditLogItem(Long logId, String time, String operator, String targetName, String action,
+                               String actionText, List<DiffLine> lines, boolean canRollback, boolean rolledBack,
+                               Long changeRequestId) {
+    }
 }
