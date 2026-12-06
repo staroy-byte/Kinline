@@ -3,6 +3,14 @@
 --   docker compose exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" kinline' < ../backend/script/sql/dev_seed.sql
 SET NAMES utf8mb4;
 
+-- 清掉上次测试留下的互动数据和成员（开发登录会自动重建成员）
+delete from gen_post_like where genealogy_id = 1;
+delete from gen_comment where genealogy_id = 1;
+delete from gen_post where genealogy_id = 1;
+delete from gen_blessing where genealogy_id = 1;
+delete from gen_change_request where genealogy_id = 1;
+delete from gen_audit_log where genealogy_id = 1;
+delete from gen_member where genealogy_id = 1;
 delete from gen_parent_child where genealogy_id = 1;
 delete from gen_union where genealogy_id = 1;
 delete from gen_person where genealogy_id = 1;

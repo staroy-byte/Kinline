@@ -17,9 +17,9 @@
       <view class="audit-head">
         <text class="audit-title serif">审核中心</text>
         <text class="audit-count">{{ me.pendingAudit }} 条待审</text>
-        <view class="audit-btn" @tap="soon">去处理 →</view>
+        <view class="audit-btn" @tap="goAudit">去处理 →</view>
       </view>
-      <view class="muted audit-note">族人的加入申请与资料修改都在这里审核（下一阶段开放）。</view>
+      <view class="muted audit-note">族人的加入申请与资料修改都在这里审核。</view>
     </view>
 
     <!-- 快捷 -->
@@ -32,7 +32,7 @@
         <view class="q-icon gold">亲</view>
         <text>我的直系亲属</text>
       </view>
-      <view class="card q" @tap="soon">
+      <view class="card q" @tap="goChanges">
         <view class="q-icon olive">✎</view>
         <text>我提交的修改</text>
       </view>
@@ -125,7 +125,8 @@ async function toggleHidden(e: any) {
 }
 
 const remindTip = () => uni.showToast({ title: "生日提醒需要微信订阅授权，正式上线后开放", icon: "none" });
-const soon = () => uni.showToast({ title: "此功能将在下一阶段开放", icon: "none" });
+const goAudit = () => uni.navigateTo({ url: "/pages/audit/index" });
+const goChanges = () => uni.navigateTo({ url: "/pages/changes/index" });
 const showInfo = (title: string, content: string) => uni.showModal({ title, content, showCancel: false, confirmText: "知道了" });
 const goPerson = (id: Id) => uni.navigateTo({ url: `/pages/person/detail?id=${id}` });
 const goTree = () => uni.switchTab({ url: "/pages/tree/index" });

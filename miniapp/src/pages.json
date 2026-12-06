@@ -17,7 +17,8 @@
     {
       "path": "pages/notice/index",
       "style": {
-        "navigationBarTitleText": "家族通知"
+        "navigationBarTitleText": "家族通知",
+        "enablePullDownRefresh": true
       }
     },
     {
@@ -42,7 +43,10 @@
     {
       "path": "pages/memorial/index",
       "style": {
-        "navigationBarTitleText": "缅怀追思"
+        "navigationBarTitleText": "缅怀追思",
+        "navigationBarBackgroundColor": "#2A1D1A",
+        "navigationBarTextStyle": "white",
+        "backgroundColor": "#2A1D1A"
       }
     },
     {
@@ -72,13 +76,26 @@
     {
       "path": "pages/audit/index",
       "style": {
-        "navigationBarTitleText": "审核中心"
+        "navigationBarTitleText": "审核中心",
+        "enablePullDownRefresh": true
       }
     },
     {
       "path": "pages/login/index",
       "style": {
         "navigationBarTitleText": "登录承脉"
+      }
+    },
+    {
+      "path": "pages/notice/edit",
+      "style": {
+        "navigationBarTitleText": "发布通知"
+      }
+    },
+    {
+      "path": "pages/changes/index",
+      "style": {
+        "navigationBarTitleText": "我提交的修改"
       }
     }
   ],

@@ -368,7 +368,7 @@ public class AppServiceImpl {
             .eq(GenBlessing::getPersonId, personId).eq(GenBlessing::getBlessingType, type));
     }
 
-    private static Integer findYear(String text) {
+    static Integer findYear(String text) {
         if (text == null) {
             return null;
         }

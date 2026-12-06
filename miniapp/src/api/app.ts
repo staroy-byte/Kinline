@@ -43,6 +43,9 @@ export interface PersonVO {
   rankLabel: string;
   lifeText: string;
   relationText: string;
+  fatherId?: Id;
+  motherId?: Id;
+  spouseId?: Id;
   boundNickname?: string;
   owner?: boolean;
 }
@@ -156,3 +159,162 @@ export const setBirthdayHidden = (hidden: boolean) =>
 export const fetchHome = () => request<Home>({ url: "/kinline/app/home" });
 export const fetchTree = () => request<Tree>({ url: "/kinline/app/tree" });
 export const fetchPerson = (id: Id) => request<PersonDetail>({ url: `/kinline/app/person/${id}` });
+
+// ================= 第二阶段：通知、追思、加入、修改、审核 =================
+
+export interface Author {
+  memberId: Id;
+  personId?: Id;
+  name: string;
+  generation?: number;
+  owner: boolean;
+}
+
+export interface NoticeItem {
+  postId: Id;
+  title: string;
+  excerpt: string;
+  author: Author;
+  likeCount: number;
+  commentCount: number;
+  liked: boolean;
+  createTime: string;
+}
+
+export interface CommentItem {
+  commentId: Id;
+  content: string;
+  author: Author;
+  createTime: string;
+  mine: boolean;
+}
+
+export interface NoticeDetail {
+  postId: Id;
+  title: string;
+  content: string;
+  author: Author;
+  likeCount: number;
+  commentCount: number;
+  liked: boolean;
+  likerNames: string[];
+  createTime: string;
+  comments: CommentItem[];
+  canComment: boolean;
+  canManage: boolean;
+}
+
+export interface BlessingItem {
+  blessingId: Id;
+  type: "flower" | "lamp" | "message";
+  message?: string;
+  author: Author;
+  createTime: string;
+}
+
+export interface Memorial {
+  personId: Id;
+  name: string;
+  generation: number;
+  rankLabel: string;
+  lifeText: string;
+  ageAtDeath?: number;
+  flowers: number;
+  lamps: number;
+  messages: number;
+  visitorsToday: number;
+  flowerToday: boolean;
+  lampToday: boolean;
+  commentEnabled: boolean;
+  recent: BlessingItem[];
+}
+
+export interface Candidate {
+  personId: Id;
+  name: string;
+  generation: number;
+  rankLabel: string;
+  fatherName?: string;
+}
+
+export interface JoinStatus {
+  joinStatus?: string;
+  applyType?: string;
+  nickname?: string;
+  applicantName?: string;
+  identityText?: string;
+  submitTime?: string;
+  ownerName?: string;
+  genealogyName: string;
+}
+
+export type Relation = "spouse" | "son" | "daughter" | "father" | "mother";
+
+export interface ChangeItem {
+  op: "update" | "add";
+  relation?: Relation;
+  fields: Record<string, unknown>;
+}
+
+export interface DiffLine {
+  label: string;
+  before?: string;
+  after: string;
+}
+
+export interface ChangeSummary {
+  requestId: Id;
+  anchorPersonId: Id;
+  anchorText: string;
+  submitterName?: string;
+  title: string;
+  lines: DiffLine[];
+  note?: string;
+  status: "pending" | "approved" | "rejected";
+  reviewComment?: string;
+  createTime: string;
+}
+
+export interface JoinRequest {
+  memberId: Id;
+  nickname: string;
+  applyType: "claim" | "create";
+  lines: DiffLine[];
+  createTime: string;
+}
+
+export interface AuditOverview {
+  pending: number;
+  processedToday: number;
+  joins: JoinRequest[];
+  changes: ChangeSummary[];
+}
+
+export const fetchNotices = (pageNum = 1, pageSize = 10) => request<NoticeItem[]>({ url: `/kinline/app/notices?pageNum=${pageNum}&pageSize=${pageSize}` });
+export const fetchNotice = (id: Id) => request<NoticeDetail>({ url: `/kinline/app/notices/${id}` });
+export const publishNotice = (title: string, content: string) => request<Id>({ url: "/kinline/app/notices", method: "POST", data: { title, content } });
+export const deleteNotice = (id: Id) => request<void>({ url: `/kinline/app/notices/${id}`, method: "DELETE" });
+export const toggleLike = (id: Id) => request<number>({ url: `/kinline/app/notices/${id}/like`, method: "POST" });
+export const addComment = (id: Id, content: string) => request<void>({ url: `/kinline/app/notices/${id}/comments`, method: "POST", data: { content } });
+export const deleteComment = (id: Id) => request<void>({ url: `/kinline/app/comments/${id}`, method: "DELETE" });
+
+export const fetchMemorial = (personId: Id, limit = 20) => request<Memorial>({ url: `/kinline/app/memorial/${personId}?limit=${limit}` });
+export const bless = (personId: Id, type: BlessingItem["type"], message?: string) =>
+  request<void>({ url: `/kinline/app/memorial/${personId}`, method: "POST", data: { type, message } });
+export const deleteBlessing = (id: Id) => request<void>({ url: `/kinline/app/blessings/${id}`, method: "DELETE" });
+
+export const searchCandidates = (keyword: string, byFather: boolean) =>
+  request<Candidate[]>({ url: `/kinline/app/me/join/candidates?keyword=${encodeURIComponent(keyword)}&byFather=${byFather}` });
+export const claimPerson = (personId: Id, nickname?: string) => request<void>({ url: "/kinline/app/me/join/claim", method: "POST", data: { personId, nickname } });
+export const applyCreate = (data: Record<string, unknown>) => request<void>({ url: "/kinline/app/me/join/create", method: "POST", data });
+export const fetchJoinStatus = () => request<JoinStatus>({ url: "/kinline/app/me/join" });
+
+export const submitChange = (anchorPersonId: Id, items: ChangeItem[]) =>
+  request<{ requestId: Id; applied: boolean }>({ url: "/kinline/app/changes", method: "POST", data: { anchorPersonId, items } });
+export const fetchMyChanges = () => request<ChangeSummary[]>({ url: "/kinline/app/changes/mine" });
+
+export const fetchAudit = () => request<AuditOverview>({ url: "/kinline/app/audit" });
+export const reviewJoin = (memberId: Id, approve: boolean, comment?: string) =>
+  request<void>({ url: `/kinline/app/audit/join/${memberId}`, method: "POST", data: { approve, comment } });
+export const reviewChange = (requestId: Id, approve: boolean, comment?: string) =>
+  request<void>({ url: `/kinline/app/audit/change/${requestId}`, method: "POST", data: { approve, comment } });

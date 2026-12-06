@@ -41,9 +41,9 @@
         <text class="muted mem-stat">{{ d.blessings.flowers }} 献花 · {{ d.blessings.lamps }} 心灯 · {{ d.blessings.messages }} 寄语</text>
       </view>
       <view class="mem-actions">
-        <view class="mem-btn" @tap="soon"><text class="mem-icon">❀</text><text>献花</text><text class="mem-sub">敬献白菊</text></view>
-        <view class="mem-btn" @tap="soon"><text class="mem-icon">✦</text><text>点灯</text><text class="mem-sub">点亮心灯</text></view>
-        <view class="mem-btn" @tap="soon"><text class="mem-icon">✎</text><text>寄语</text><text class="mem-sub">写下怀念</text></view>
+        <view class="mem-btn" @tap="goMemorial"><text class="mem-icon">❀</text><text>献花</text><text class="mem-sub">敬献白菊</text></view>
+        <view class="mem-btn" @tap="goMemorial"><text class="mem-icon">✦</text><text>点灯</text><text class="mem-sub">点亮心灯</text></view>
+        <view class="mem-btn" @tap="goMemorial"><text class="mem-icon">✎</text><text>寄语</text><text class="mem-sub">写下怀念</text></view>
       </view>
     </view>
 
@@ -120,6 +120,18 @@
       </view>
     </view>
 
+    <!-- 族人寄语（已故） -->
+    <view v-if="!p.alive && messages.length" class="card block">
+      <view class="msg-head">
+        <view class="section-title">族人寄语</view>
+        <text class="msg-more" @tap="goMemorial">写寄语 ›</text>
+      </view>
+      <view v-for="b in messages" :key="b.blessingId" class="msg">
+        <view class="msg-name">{{ b.author.name }}<text class="muted msg-time">{{ relTime(b.createTime) }}</text></view>
+        <view class="msg-body">{{ b.message }}</view>
+      </view>
+    </view>
+
     <view class="source">
       <text v-if="p.sourceNote">信息来源：{{ p.sourceNote }}</text>
       <text v-if="p.pendingVerify" class="tag gold">待核实</text>
@@ -127,8 +139,8 @@
 
     <!-- 底部操作 -->
     <view class="actions">
-      <view class="btn soft" @tap="soon">{{ p.alive ? "添加亲属" : "补充信息" }}</view>
-      <view class="btn" :class="p.alive ? 'primary' : 'ink'" @tap="soon">{{ p.alive ? "补充 / 修改信息" : "进入缅怀追思" }}</view>
+      <view class="btn soft" @tap="p.alive ? goEdit('add') : goEdit('edit')">{{ p.alive ? "添加亲属" : "补充信息" }}</view>
+      <view class="btn" :class="p.alive ? 'primary' : 'ink'" @tap="p.alive ? goEdit('edit') : goMemorial()">{{ p.alive ? "补充 / 修改信息" : "进入缅怀追思" }}</view>
     </view>
   </view>
   <view v-else class="empty">加载中…</view>
@@ -136,13 +148,16 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { onLoad } from "@dcloudio/uni-app";
-import { fetchPerson, type Id, type PersonDetail } from "@/api/app";
+import { onLoad, onShow } from "@dcloudio/uni-app";
+import { fetchMemorial, fetchPerson, type BlessingItem, type Id, type PersonDetail } from "@/api/app";
+import { relTime } from "@/utils/time";
 import { appReady } from "@/utils/auth";
 import { loadFamily, genLabel } from "@/utils/family";
 import { kinship, type KinshipResult } from "@/utils/kinship";
 
 const d = ref<PersonDetail>();
+const messages = ref<BlessingItem[]>([]);
+let personId = "";
 const kin = ref<KinshipResult | null>(null);
 const p = computed(() => d.value!.person);
 const isDaughter = computed(() => p.value.memberType === "clan" && p.value.gender === "F");
@@ -157,10 +172,14 @@ const lunarText = computed(() => {
   return m ? `农历 ${m[1]}` : "";
 });
 
-onLoad(async (q) => {
-  await appReady;
-  const id = q?.id as string;
+async function load() {
+  const id = personId;
   d.value = await fetchPerson(id);
+  if (!d.value.person.alive) {
+    fetchMemorial(id, 10)
+      .then((m) => (messages.value = m.recent.filter((b) => b.type === "message").slice(0, 3)))
+      .catch(() => (messages.value = []));
+  }
   uni.setNavigationBarTitle({ title: d.value.person.name });
   try {
     const fam = await loadFamily();
@@ -168,11 +187,24 @@ onLoad(async (q) => {
   } catch {
     kin.value = null;
   }
+}
+
+let shown = false;
+onLoad(async (q) => {
+  await appReady;
+  personId = q?.id as string;
+  await load();
+});
+// 从编辑页、追思页回来时刷新
+onShow(() => {
+  if (shown) load();
+  shown = true;
 });
 
 const goPerson = (id: Id) => uni.navigateTo({ url: `/pages/person/detail?id=${id}` });
 const openRelation = () => uni.navigateTo({ url: `/pages/relation/index?target=${p.value.personId}` });
-const soon = () => uni.showToast({ title: "此功能将在下一阶段开放", icon: "none" });
+const goEdit = (mode: "add" | "edit") => uni.navigateTo({ url: `/pages/person/edit?id=${p.value.personId}&mode=${mode}` });
+const goMemorial = () => uni.navigateTo({ url: `/pages/memorial/index?id=${p.value.personId}` });
 </script>
 
 <style lang="scss" scoped>
@@ -457,6 +489,44 @@ const soon = () => uni.showToast({ title: "此功能将在下一阶段开放", i
     padding: 16rpx 20rpx;
     border-radius: 10rpx;
     background: #fff;
+  }
+}
+
+.msg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+
+  .section-title {
+    margin-bottom: 0;
+  }
+
+  .msg-more {
+    font-size: 26rpx;
+    color: #85602a;
+  }
+}
+
+.msg {
+  margin-bottom: 16rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 12rpx;
+  background: $kl-surface-mid;
+
+  .msg-name {
+    font-weight: 600;
+  }
+
+  .msg-time {
+    margin-left: 12rpx;
+    font-size: 22rpx;
+    font-weight: normal;
+  }
+
+  .msg-body {
+    margin-top: 6rpx;
+    font-size: 30rpx;
   }
 }
 

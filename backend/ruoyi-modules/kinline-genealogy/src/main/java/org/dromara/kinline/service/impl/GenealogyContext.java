@@ -130,6 +130,19 @@ class GenealogyContext {
         return rankWord(index) + suffix;
     }
 
+    private static final String[] CN_DIGIT = {"零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"};
+
+    /** 5 → 第五世 */
+    static String genText(Integer generation) {
+        if (generation == null) {
+            return "";
+        }
+        int g = generation;
+        String n = g <= 10 ? CN_DIGIT[g] : g < 20 ? "十" + CN_DIGIT[g - 10]
+            : g < 100 ? CN_DIGIT[g / 10] + "十" + (g % 10 == 0 ? "" : CN_DIGIT[g % 10]) : String.valueOf(g);
+        return "第" + n + "世";
+    }
+
     private static String rankWord(int index) {
         return index >= 0 && index < RANK.length ? RANK[index] : "第" + (index + 1);
     }

@@ -25,7 +25,7 @@
         <view class="quick-icon olive">称</view>
         <text>称谓计算</text>
       </view>
-      <view class="quick-item" @tap="soon('缅怀追思')">
+      <view class="quick-item" @tap="goMemorial">
         <view class="quick-icon gold">思</view>
         <text>缅怀追思</text>
       </view>
@@ -61,7 +61,7 @@
       <view class="section-head">
         <view class="section-title">家族通知</view>
       </view>
-      <view v-for="n in home?.notices ?? []" :key="n.postId" class="card notice" @tap="soon('通知详情')">
+      <view v-for="n in home?.notices ?? []" :key="n.postId" class="card notice" @tap="goNotice(n.postId)">
         <view class="notice-meta">
           <text class="author">谱主 · {{ n.authorName }}</text>
           <text class="muted">{{ n.createTime }}</text>
@@ -133,7 +133,27 @@ const goSearch = () => {
 };
 const goRelation = () => uni.navigateTo({ url: "/pages/relation/index" });
 const goPerson = (id: Id) => uni.navigateTo({ url: `/pages/person/detail?id=${id}` });
-const soon = (name: string) => uni.showToast({ title: `${name}即将上线`, icon: "none" });
+const goNotice = (id: Id) => uni.navigateTo({ url: `/pages/notice/detail?id=${id}` });
+
+/** 缅怀追思：沿父系往上找最近的一位已故先人 */
+async function goMemorial() {
+  const fam = await loadFamily();
+  let cur = fam.tree.meId != null ? fam.byId.get(String(fam.tree.meId)) : undefined;
+  while (cur) {
+    const parentId = cur.fatherId ?? cur.motherId;
+    cur = parentId != null ? fam.byId.get(String(parentId)) : undefined;
+    if (cur && !cur.alive) {
+      uni.navigateTo({ url: `/pages/memorial/index?id=${cur.id}` });
+      return;
+    }
+  }
+  const founder = fam.tree.founderId != null ? fam.byId.get(String(fam.tree.founderId)) : undefined;
+  if (founder && !founder.alive) {
+    uni.navigateTo({ url: `/pages/memorial/index?id=${founder.id}` });
+  } else {
+    uni.showToast({ title: "可在族谱里选择一位已故先人进行缅怀", icon: "none" });
+  }
+}
 </script>
 
 <style lang="scss" scoped>

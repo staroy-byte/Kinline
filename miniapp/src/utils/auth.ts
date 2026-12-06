@@ -27,8 +27,11 @@ export async function bootstrapLogin() {
       const { code } = await uni.login({ provider: "weixin" });
       const res = await wxLogin(code);
       saveToken(res.token);
-      if (res.joinStatus !== "approved") {
+      if (res.joinStatus === "pending") {
         uni.reLaunch({ url: "/pages/join/pending" });
+      } else if (res.joinStatus !== "approved") {
+        // 第一次来或申请被驳回：去认领身份
+        uni.reLaunch({ url: "/pages/join/index" });
       }
       return;
     } catch {
