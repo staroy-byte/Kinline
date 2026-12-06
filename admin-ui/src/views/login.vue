@@ -1,128 +1,108 @@
 <template>
-  <div class="login">
-    <el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
-      <div class="title-box">
-        <h3 class="title">{{ title }}</h3>
-        <lang-select />
-      </div>
-      <el-form-item v-if="tenantEnabled" prop="tenantId">
-        <el-select v-model="loginForm.tenantId" filterable :placeholder="proxy.$t('login.selectPlaceholder')" style="width: 100%">
-          <el-option v-for="item in tenantList" :key="item.tenantId" :label="item.companyName" :value="item.tenantId"></el-option>
-          <template #prefix><svg-icon icon-class="company" class="el-input__icon input-icon" /></template>
-        </el-select>
-      </el-form-item>
-      <el-form-item prop="username">
-        <el-input v-model="loginForm.username" type="text" size="large" auto-complete="off" :placeholder="proxy.$t('login.username')">
-          <template #prefix><svg-icon icon-class="user" class="el-input__icon input-icon" /></template>
-        </el-input>
-      </el-form-item>
-      <el-form-item prop="password">
-        <el-input
-          v-model="loginForm.password"
-          type="password"
-          size="large"
-          auto-complete="off"
-          :placeholder="proxy.$t('login.password')"
-          @keyup.enter="handleLogin"
-        >
-          <template #prefix><svg-icon icon-class="password" class="el-input__icon input-icon" /></template>
-        </el-input>
-      </el-form-item>
-      <el-form-item v-if="captchaEnabled" prop="code">
-        <el-input
-          v-model="loginForm.code"
-          size="large"
-          auto-complete="off"
-          :placeholder="proxy.$t('login.code')"
-          style="width: 63%"
-          @keyup.enter="handleLogin"
-        >
-          <template #prefix><svg-icon icon-class="validCode" class="el-input__icon input-icon" /></template>
-        </el-input>
-        <div class="login-code">
-          <img :src="codeUrl" class="login-code-img" @click="getCode" />
+  <div class="kl-login">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+
+    <div class="kl-login-card">
+      <!-- 左侧品牌区 -->
+      <section class="brand">
+        <div class="brand-head">
+          <span class="seal">脉</span>
+          <div>
+            <div class="brand-name kl-serif">承脉 KinLine</div>
+            <div class="brand-sub">私有家谱数据与运维平台</div>
+          </div>
         </div>
-      </el-form-item>
-      <el-checkbox v-model="loginForm.rememberMe" style="margin: 0 0 25px 0">{{ proxy.$t('login.rememberPassword') }}</el-checkbox>
-      <el-form-item style="float: right">
-        <el-button circle :title="proxy.$t('login.social.wechat')" @click="doSocialLogin('wechat')">
-          <svg-icon icon-class="wechat" />
-        </el-button>
-        <el-button circle :title="proxy.$t('login.social.maxkey')" @click="doSocialLogin('maxkey')">
-          <svg-icon icon-class="maxkey" />
-        </el-button>
-        <el-button circle :title="proxy.$t('login.social.topiam')" @click="doSocialLogin('topiam')">
-          <svg-icon icon-class="topiam" />
-        </el-button>
-        <el-button circle :title="proxy.$t('login.social.gitee')" @click="doSocialLogin('gitee')">
-          <svg-icon icon-class="gitee" />
-        </el-button>
-        <el-button circle :title="proxy.$t('login.social.github')" @click="doSocialLogin('github')">
-          <svg-icon icon-class="github" />
-        </el-button>
-      </el-form-item>
-      <el-form-item style="width: 100%">
-        <el-button :loading="loading" size="large" type="primary" style="width: 100%" @click.prevent="handleLogin">
-          <span v-if="!loading">{{ proxy.$t('login.login') }}</span>
-          <span v-else>{{ proxy.$t('login.logging') }}</span>
-        </el-button>
-        <div v-if="register" style="float: right">
-          <router-link class="link-type" :to="'/register'">{{ proxy.$t('login.switchRegisterPage') }}</router-link>
+        <span class="watermark kl-serif">脉</span>
+
+        <h2 class="slogan kl-serif">承续家族脉络<br />守护世系档案</h2>
+        <p class="intro">面向单一家族私有化部署的管理后台，支持整谱人物世系维护、认领修改核验与农历生辰定时提醒运维。</p>
+        <ul class="points">
+          <li><span class="dot"><el-icon><Share /></el-icon></span>五代世系结构化建档与关系校验</li>
+          <li><span class="dot"><el-icon><Lock /></el-icon></span>私有服务器独立存储，非族人不可见</li>
+          <li><span class="dot"><el-icon><Bell /></el-icon></span>农历生日自动换算与订阅推送</li>
+        </ul>
+
+        <div class="brand-foot">
+          <span class="kl-serif">宗枝千派同源水</span>
+          <span>单谱私有部署版</span>
         </div>
-      </el-form-item>
-    </el-form>
-    <!--  底部  -->
-    <div class="el-login-footer">
-      <span>Copyright © 2018-2026 疯狂的狮子Li All Rights Reserved.</span>
+      </section>
+
+      <!-- 右侧登录表单 -->
+      <section class="form-side">
+        <h1 class="title kl-serif">{{ title }}</h1>
+        <p class="subtitle">请使用系统管理员或运维账号登录后台</p>
+
+        <el-form ref="loginRef" :model="loginForm" :rules="loginRules" label-position="top" size="large" @submit.prevent>
+          <el-form-item label="管理员账号" prop="username">
+            <el-input v-model="loginForm.username" auto-complete="username" placeholder="请输入账号" :prefix-icon="User" />
+          </el-form-item>
+          <el-form-item label="登录密码" prop="password">
+            <el-input
+              v-model="loginForm.password"
+              type="password"
+              show-password
+              auto-complete="current-password"
+              placeholder="请输入密码"
+              :prefix-icon="Lock"
+              @keyup.enter="handleLogin"
+            />
+          </el-form-item>
+          <el-form-item v-if="captchaEnabled" label="验证码" prop="code">
+            <div class="code-row">
+              <el-input v-model="loginForm.code" auto-complete="off" placeholder="计算结果" :prefix-icon="Key" @keyup.enter="handleLogin" />
+              <img :src="codeUrl" class="code-img" title="点击刷新" @click="getCode" />
+            </div>
+          </el-form-item>
+
+          <div class="row-between">
+            <el-checkbox v-model="loginForm.rememberMe">记住密码</el-checkbox>
+            <span class="hint">首次部署后请及时修改默认密码</span>
+          </div>
+
+          <el-button :loading="loading" type="primary" class="submit" @click.prevent="handleLogin">
+            {{ loading ? '登 录 中...' : '登　录' }}
+          </el-button>
+        </el-form>
+      </section>
     </div>
+
+    <div class="kl-login-footer">承脉 KinLine · 私有家谱管理系统</div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { getCodeImg, getTenantList } from '@/api/login';
-import { authRouterUrl } from '@/api/system/social/auth';
+import { User, Lock, Key, Share, Bell } from '@element-plus/icons-vue';
+import { getCodeImg } from '@/api/login';
 import { useUserStore } from '@/store/modules/user';
-import { LoginData, TenantVO } from '@/api/types';
+import { LoginData } from '@/api/types';
 import { to } from 'await-to-js';
-import { HttpStatus } from '@/enums/RespEnum';
-import { useI18n } from 'vue-i18n';
-
-const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const title = import.meta.env.VITE_APP_TITLE;
 const userStore = useUserStore();
 const router = useRouter();
-const { t } = useI18n();
 
+// 承脉关闭了多租户，固定使用默认租户
 const loginForm = ref<LoginData>({
   tenantId: '000000',
-  username: 'admin',
-  password: 'admin123',
+  username: '',
+  password: '',
   rememberMe: false,
   code: '',
   uuid: ''
 } as LoginData);
 
 const loginRules: ElFormRules = {
-  tenantId: [{ required: true, trigger: 'blur', message: t('login.rule.tenantId.required') }],
-  username: [{ required: true, trigger: 'blur', message: t('login.rule.username.required') }],
-  password: [{ required: true, trigger: 'blur', message: t('login.rule.password.required') }],
-  code: [{ required: true, trigger: 'change', message: t('login.rule.code.required') }]
+  username: [{ required: true, trigger: 'blur', message: '请输入账号' }],
+  password: [{ required: true, trigger: 'blur', message: '请输入密码' }],
+  code: [{ required: true, trigger: 'change', message: '请输入验证码' }]
 };
 
 const codeUrl = ref('');
 const loading = ref(false);
-// 验证码开关
 const captchaEnabled = ref(true);
-// 租户开关
-const tenantEnabled = ref(true);
-
-// 注册开关
-const register = ref(false);
 const redirect = ref('/');
 const loginRef = ref<ElFormInstance>();
-// 租户列表
-const tenantList = ref<TenantVO[]>([]);
 
 watch(
   () => router.currentRoute.value,
@@ -133,50 +113,32 @@ watch(
 );
 
 const handleLogin = () => {
-  loginRef.value?.validate(async (valid: boolean, fields: any) => {
-    if (valid) {
-      loading.value = true;
-      // 勾选了需要记住密码设置在 localStorage 中设置记住用户名和密码
-      if (loginForm.value.rememberMe) {
-        localStorage.setItem('tenantId', String(loginForm.value.tenantId));
-        localStorage.setItem('username', String(loginForm.value.username));
-        localStorage.setItem('password', String(loginForm.value.password));
-        localStorage.setItem('rememberMe', String(loginForm.value.rememberMe));
-      } else {
-        // 否则移除
-        localStorage.removeItem('tenantId');
-        localStorage.removeItem('username');
-        localStorage.removeItem('password');
-        localStorage.removeItem('rememberMe');
-      }
-      // 调用action的登录方法
-      const [err] = await to(userStore.login(loginForm.value));
-      if (!err) {
-        const redirectUrl = redirect.value || '/';
-        await router.push(redirectUrl);
-        loading.value = false;
-      } else {
-        loading.value = false;
-        // 重新获取验证码
-        if (captchaEnabled.value) {
-          await getCode();
-        }
-      }
+  loginRef.value?.validate(async (valid: boolean) => {
+    if (!valid) return;
+    loading.value = true;
+    if (loginForm.value.rememberMe) {
+      localStorage.setItem('username', String(loginForm.value.username));
+      localStorage.setItem('password', String(loginForm.value.password));
+      localStorage.setItem('rememberMe', 'true');
     } else {
-      console.log('error submit!', fields);
+      localStorage.removeItem('username');
+      localStorage.removeItem('password');
+      localStorage.removeItem('rememberMe');
+    }
+    const [err] = await to(userStore.login(loginForm.value));
+    loading.value = false;
+    if (!err) {
+      await router.push(redirect.value || '/');
+    } else if (captchaEnabled.value) {
+      await getCode();
     }
   });
 };
 
-/**
- * 获取验证码
- */
 const getCode = async () => {
-  const res = await getCodeImg();
-  const { data } = res;
+  const { data } = await getCodeImg();
   captchaEnabled.value = data.captchaEnabled === undefined ? true : data.captchaEnabled;
   if (captchaEnabled.value) {
-    // 刷新验证码时清空输入框
     loginForm.value.code = '';
     codeUrl.value = 'data:image/gif;base64,' + data.img;
     loginForm.value.uuid = data.uuid;
@@ -184,195 +146,237 @@ const getCode = async () => {
 };
 
 const getLoginData = () => {
-  const tenantId = localStorage.getItem('tenantId');
   const username = localStorage.getItem('username');
   const password = localStorage.getItem('password');
   const rememberMe = localStorage.getItem('rememberMe');
-  loginForm.value = {
-    tenantId: tenantId === null ? String(loginForm.value.tenantId) : tenantId,
-    username: username === null ? String(loginForm.value.username) : username,
-    password: password === null ? String(loginForm.value.password) : String(password),
-    rememberMe: rememberMe === null ? false : Boolean(rememberMe)
-  } as LoginData;
-};
-
-/**
- * 获取租户列表
- */
-const initTenantList = async () => {
-  const { data } = await getTenantList(false);
-  tenantEnabled.value = data.tenantEnabled === undefined ? true : data.tenantEnabled;
-  if (tenantEnabled.value) {
-    tenantList.value = data.voList;
-    if (tenantList.value != null && tenantList.value.length !== 0) {
-      loginForm.value.tenantId = tenantList.value[0].tenantId;
-    }
-  }
-};
-
-/**
- * 第三方登录
- * @param type
- */
-const doSocialLogin = (type: string) => {
-  authRouterUrl(type, loginForm.value.tenantId).then((res: any) => {
-    if (res.code === HttpStatus.SUCCESS) {
-      // 获取授权地址跳转
-      window.location.href = res.data;
-    } else {
-      ElMessage.error(res.msg);
-    }
-  });
+  loginForm.value.username = username ?? '';
+  loginForm.value.password = password ?? '';
+  loginForm.value.rememberMe = rememberMe === 'true';
 };
 
 onMounted(() => {
   getCode();
-  initTenantList();
   getLoginData();
 });
 </script>
 
 <style lang="scss" scoped>
-.login {
+.kl-login {
+  position: relative;
+  min-height: 100vh;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  align-items: center;
-  height: 100%;
-  background-image: url('../assets/images/login-background.jpg');
-  background-size: cover;
-  background-position: center;
+  background:
+    radial-gradient(ellipse at 50% 110%, #e9dfcc 0%, transparent 60%),
+    linear-gradient(180deg, #fbf6ec 0%, #f5eedf 100%);
+  overflow: hidden;
 }
 
-.title-box {
+.corner {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-color: #e3d6bf;
+  border-style: solid;
+  border-width: 0;
+
+  &.tl { top: 40px; left: 46px; border-top-width: 2px; border-left-width: 2px; }
+  &.tr { top: 40px; right: 46px; border-top-width: 2px; border-right-width: 2px; }
+  &.bl { bottom: 40px; left: 46px; border-bottom-width: 2px; border-left-width: 2px; }
+  &.br { bottom: 40px; right: 46px; border-bottom-width: 2px; border-right-width: 2px; }
+}
+
+.kl-login-card {
   display: flex;
-  align-items: center;
-  gap: 8px;
-
-  .title {
-    margin: 0px auto 26px auto;
-    text-align: center;
-    color: var(--el-text-color-primary);
-    font-weight: 600;
-    letter-spacing: 0.5px;
-  }
-
-  :deep(.lang-select--style) {
-    line-height: 0;
-    color: var(--el-text-color-secondary);
-  }
+  width: 1080px;
+  max-width: calc(100vw - 48px);
+  min-height: 620px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fffcf7;
+  border: 1px solid #efe4d2;
+  box-shadow: 0 24px 60px rgba(90, 60, 30, 0.12);
 }
 
-.login-form {
-  border-radius: var(--app-radius-lg);
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  width: min(420px, 90vw);
-  padding: 32px 30px 12px 30px;
-  z-index: 1;
-  box-shadow: var(--app-shadow-lg);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  .el-input {
-    height: 40px;
-    input {
-      height: 40px;
+.brand {
+  position: relative;
+  flex: 0 0 42%;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 46px 36px;
+  color: #f3e8dc;
+  background: linear-gradient(160deg, #2a1d1a 0%, #3d1d18 55%, #6a3424 100%);
+  overflow: hidden;
+
+  .brand-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .seal {
+    width: 46px;
+    height: 46px;
+    line-height: 46px;
+    text-align: center;
+    border-radius: 8px;
+    background: #a23b2c;
+    color: #fff;
+    font-size: 24px;
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  }
+
+  .brand-name {
+    font-size: 22px;
+    color: #fff;
+  }
+
+  .brand-sub {
+    margin-top: 2px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #d6ad72;
+  }
+
+  .watermark {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 150px;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+  }
+
+  .slogan {
+    margin: 56px 0 18px;
+    font-size: 34px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .intro {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #d8c8ba;
+  }
+
+  .points {
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #efe3d6;
+    }
+
+    .dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(214, 173, 114, 0.18);
+      color: #e2b878;
+      font-size: 13px;
     }
   }
 
-  .input-icon {
-    height: 39px;
-    width: 14px;
-    margin-left: 0px;
+  .brand-foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+    color: #c9a067;
   }
 }
 
-.login-tip {
-  font-size: 13px;
-  text-align: center;
-  color: #bfbfbf;
-}
+.form-side {
+  flex: 1;
+  padding: 64px 64px 48px;
 
-.login-form :deep(.el-input__wrapper) {
-  background-color: rgba(255, 255, 255, 0.9);
-}
+  .title {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 600;
+    color: #2b2b2b;
+  }
 
-.login-form :deep(.el-input__wrapper.is-focus) {
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
-}
+  .subtitle {
+    margin: 8px 0 30px;
+    font-size: 14px;
+    color: #7a6a62;
+  }
 
-.login-form :deep(.el-button--primary) {
-  border-radius: var(--app-radius-md);
-  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
-}
+  :deep(.el-form-item__label) {
+    font-weight: 600;
+    color: #3a302c;
+  }
 
-.login-form :deep(.el-button.is-circle) {
-  background: rgba(15, 23, 42, 0.04);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  color: var(--el-text-color-regular);
-}
+  :deep(.el-input__wrapper) {
+    background: #f7f3ea;
+    box-shadow: 0 0 0 1px #e6dccb inset;
+  }
 
-.login-form :deep(.el-button.is-circle:hover) {
-  background: rgba(59, 130, 246, 0.1);
-  border-color: rgba(59, 130, 246, 0.2);
-}
-
-.login-code {
-  width: calc(37% - 10px);
-  height: 40px;
-  float: right;
-  margin-left: 10px;
-  box-sizing: border-box;
-  border-radius: var(--app-radius-sm);
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid var(--el-border-color-light);
-
-  img {
-    cursor: pointer;
-    vertical-align: middle;
-    display: block;
+  .code-row {
+    display: flex;
+    gap: 14px;
     width: 100%;
+
+    .el-input {
+      flex: 1;
+    }
+  }
+
+  .code-img {
+    width: 130px;
     height: 40px;
+    border-radius: 8px;
+    border: 1px solid #e6dccb;
+    background: #f7f3ea;
+    cursor: pointer;
     object-fit: cover;
   }
+
+  .row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 4px 0 24px;
+
+    .hint {
+      font-size: 13px;
+      color: #8f7d72;
+    }
+  }
+
+  .submit {
+    width: 100%;
+    height: 48px;
+    font-size: 17px;
+    letter-spacing: 4px;
+    border-radius: 8px;
+    box-shadow: 0 8px 18px rgba(130, 36, 23, 0.25);
+  }
 }
 
-.el-login-footer {
-  height: 40px;
-  line-height: 40px;
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.75);
-  font-family: Arial, serif;
-  font-size: 12px;
+.kl-login-footer {
+  margin-top: 28px;
+  font-size: 14px;
   letter-spacing: 1px;
-}
-
-.login-code-img {
-  height: 40px;
-  padding-left: 0;
-}
-
-:global(html.dark) {
-  .login-form {
-    background: rgba(17, 24, 39, 0.9);
-    border-color: rgba(148, 163, 184, 0.2);
-  }
-
-  .login-form :deep(.el-input__wrapper) {
-    background-color: rgba(17, 24, 39, 0.7);
-  }
-
-  .login-form :deep(.el-button.is-circle) {
-    background: rgba(148, 163, 184, 0.12);
-    border-color: rgba(148, 163, 184, 0.25);
-    color: #e5e7eb;
-  }
-
-  .el-login-footer {
-    color: rgba(226, 232, 240, 0.65);
-  }
+  color: #8a6c47;
 }
 </style>

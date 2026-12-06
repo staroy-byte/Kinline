@@ -1,0 +1,201 @@
+// 承脉管理后台主题：按 stitch/15_admin_dashboard、16_admin_person 设计稿
+// 墨色侧栏、朱砂主色、米白底。只覆盖变量和少量样式，不改 RuoYi 原有样式文件。
+
+html:root {
+  --kl-primary: #822417;
+  --kl-primary-container: #a23b2c;
+  --kl-gold: #b8935a;
+  --kl-gold-soft: #f6e9cf;
+  --kl-ink: #2b2b2b;
+  --kl-ink-soft: #57423e;
+  --kl-surface: #fdf9f0;
+  --kl-surface-card: #fffcf7;
+  --kl-surface-low: #f7f3ea;
+  --kl-surface-mid: #f1eee5;
+  --kl-border: #ece4d6;
+  --kl-sidebar: #221a17;
+  --kl-sidebar-hover: #2f2420;
+  --kl-success: #3f7d4e;
+
+  --menuBg: var(--kl-sidebar);
+  --menuColor: #d9cfc4;
+  --menuActiveText: #ffffff;
+  --menuHover: var(--kl-sidebar-hover);
+  --subMenuBg: var(--kl-sidebar);
+  --subMenuActiveText: #ffffff;
+  --subMenuHover: var(--kl-sidebar-hover);
+  --subMenuTitleHover: var(--kl-sidebar-hover);
+
+  --fixedHeaderBg: var(--kl-surface-card);
+  --tableHeaderBg: var(--kl-surface-low);
+  --tableHeaderTextColor: var(--kl-ink-soft);
+  --brder-color: var(--kl-border);
+
+  --app-surface-bg: var(--kl-surface-card);
+  --app-surface-border: var(--kl-border);
+  --app-shadow-sm: 0 1px 2px rgba(60, 40, 20, 0.05), 0 6px 16px rgba(60, 40, 20, 0.05);
+
+  --el-bg-color: var(--kl-surface-card);
+  --el-bg-color-page: var(--kl-surface);
+  --el-bg-color-overlay: var(--kl-surface-card);
+  --el-fill-color-blank: var(--kl-surface-card);
+  --el-fill-color-light: var(--kl-surface-low);
+  --el-fill-color-lighter: var(--kl-surface-low);
+  --el-border-color: #e2d8c8;
+  --el-border-color-light: var(--kl-border);
+  --el-border-color-lighter: var(--kl-border);
+  --el-text-color-primary: var(--kl-ink);
+  --el-text-color-regular: #4a403b;
+  --el-color-success: var(--kl-success);
+  --el-color-warning: #b8792a;
+  --el-font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+  background: var(--kl-surface);
+  color: var(--kl-ink);
+}
+
+// 标题衬线体，与小程序一致
+.kl-serif {
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+}
+
+// ---------- 侧栏 ----------
+#app .sidebar-container {
+  box-shadow: none;
+
+  .el-menu-item,
+  .el-sub-menu__title {
+    margin: 2px 10px;
+    border-radius: 8px;
+    width: auto;
+  }
+
+  .el-menu-item.is-active {
+    background: var(--kl-primary) !important;
+    color: #fff !important;
+    font-weight: 600;
+  }
+
+  .el-sub-menu.is-active > .el-sub-menu__title {
+    color: #e8c99a !important;
+    font-weight: 600;
+  }
+
+  .nest-menu .el-menu-item {
+    min-height: 44px;
+    height: 44px;
+  }
+}
+
+// ---------- 顶栏与标签页 ----------
+.navbar {
+  background: var(--kl-surface-card) !important;
+  border-bottom: 1px solid var(--kl-border);
+  box-shadow: none !important;
+}
+
+.tags-view-container {
+  background: var(--kl-surface-card) !important;
+  border-bottom: 1px solid var(--kl-border) !important;
+  box-shadow: none !important;
+
+  .tags-view-item {
+    border-color: var(--kl-border) !important;
+    background: var(--kl-surface-card) !important;
+    border-radius: 6px;
+
+    &.active {
+      background: var(--kl-primary) !important;
+      border-color: var(--kl-primary) !important;
+      color: #fff !important;
+    }
+  }
+}
+
+// ---------- 卡片、表格 ----------
+.el-card {
+  background: var(--kl-surface-card);
+  border-color: var(--kl-border);
+  border-radius: 14px;
+}
+
+.el-table {
+  --el-table-bg-color: var(--kl-surface-card);
+  --el-table-tr-bg-color: var(--kl-surface-card);
+  --el-table-header-bg-color: var(--kl-surface-low);
+  --el-table-row-hover-bg-color: #faf3e8;
+  --el-table-border-color: var(--kl-border);
+
+  th.el-table__cell {
+    font-weight: 600;
+  }
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  background: var(--kl-surface-low);
+}
+
+// 状态小标签
+.kl-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  background: var(--kl-surface-mid);
+  color: var(--kl-ink-soft);
+
+  &.is-red {
+    background: #f8e4e0;
+    color: var(--kl-primary);
+  }
+
+  &.is-gold {
+    background: var(--kl-gold-soft);
+    color: #8a6420;
+  }
+
+  &.is-green {
+    background: #e3efe5;
+    color: var(--kl-success);
+  }
+}
+
+.kl-section-title {
+  display: flex;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--kl-ink);
+
+  &::before {
+    content: '';
+    width: 4px;
+    height: 18px;
+    border-radius: 2px;
+    margin-right: 10px;
+    background: var(--kl-primary);
+  }
+}
+
+.kl-genealogy-badge {
+  margin-right: 12px;
+  padding: 0 14px;
+  height: 32px;
+  line-height: 32px;
+  border-radius: 16px;
+  border: 1px solid #ecc9c2;
+  background: #fbeeea;
+  color: var(--kl-primary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#app .sidebar-container.has-logo .el-scrollbar {
+  height: calc(100% - 60px);
+}

@@ -5,13 +5,10 @@
   >
     <transition :enter-active-class="proxy?.animate.logoAnimate.enter" mode="out-in">
       <router-link v-if="collapse" key="collapse" class="sidebar-logo-link" to="/">
-        <img v-if="logo" :src="logo" class="sidebar-logo" />
-        <h1 v-else class="sidebar-title">
-          {{ title }}
-        </h1>
+        <span class="kl-seal">脉</span>
       </router-link>
       <router-link v-else key="expand" class="sidebar-logo-link" to="/">
-        <img v-if="logo" :src="logo" class="sidebar-logo" />
+        <span class="kl-seal">脉</span>
         <h1 class="sidebar-title">
           {{ title }}
         </h1>
@@ -22,7 +19,6 @@
 
 <script setup lang="ts">
 import variables from '@/assets/styles/variables.module.scss';
-import logo from '@/assets/logo/logo.png';
 import { useSettingsStore } from '@/store/modules/settings';
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 import { NavTypeEnum } from '@/enums/NavTypeEnum';
@@ -73,8 +69,10 @@ const getLogoTextColor = computed(() => {
 
 .sidebar-logo-container {
   position: relative;
-  height: 50px;
-  line-height: 50px;
+  height: 60px;
+  line-height: 60px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: left !important;
   background: v-bind(getLogoBackground);
   text-align: center;
   overflow: hidden;
@@ -98,12 +96,31 @@ const getLogoTextColor = computed(() => {
       font-weight: 600;
       line-height: 50px;
       font-size: 14px;
-      font-family: Avenir, Helvetica Neue, Arial, Helvetica, sans-serif;
+      font-family: 'Noto Serif SC', 'Songti SC', serif;
+      font-size: 17px;
       vertical-align: middle;
     }
   }
 
+  .kl-seal {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    margin: 0 10px 0 16px;
+    border-radius: 6px;
+    background: #a23b2c;
+    color: #fff;
+    font-size: 18px;
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    vertical-align: middle;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+
   &.collapse {
+    .kl-seal {
+      margin: 0;
+    }
     .sidebar-logo {
       margin-right: 0px;
     }

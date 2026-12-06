@@ -280,3 +280,15 @@ insert ignore into tmp_kl_menu select m.menu_id from sys_menu m join (select men
 delete from sys_role_menu where menu_id in (select menu_id from tmp_kl_menu);
 delete from sys_menu where menu_id in (select menu_id from tmp_kl_menu);
 drop table tmp_kl_menu;
+
+-- ----------------------------
+-- 家谱管理菜单（排在系统管理之前）
+-- ----------------------------
+insert into sys_menu values('20000', '家谱管理',       '0',     '0', 'genealogy', null,                  '', 1, 0, 'M', '0', '0', '',                       'tree',    103, 1, sysdate(), null, null, '家谱管理目录');
+insert into sys_menu values('20010', '人物与成员管理', '20000', '1', 'person',    'kinline/person/index', '', 1, 0, 'C', '0', '0', 'kinline:person:list',    'peoples', 103, 1, sysdate(), null, null, '人物与成员管理菜单');
+insert into sys_menu values('20011', '人物查询',       '20010', '1', '', '', '', 1, 0, 'F', '0', '0', 'kinline:person:query',   '#', 103, 1, sysdate(), null, null, '');
+insert into sys_menu values('20012', '人物新增',       '20010', '2', '', '', '', 1, 0, 'F', '0', '0', 'kinline:person:add',     '#', 103, 1, sysdate(), null, null, '');
+insert into sys_menu values('20013', '人物修改',       '20010', '3', '', '', '', 1, 0, 'F', '0', '0', 'kinline:person:edit',    '#', 103, 1, sysdate(), null, null, '');
+insert into sys_menu values('20014', '人物删除',       '20010', '4', '', '', '', 1, 0, 'F', '0', '0', 'kinline:person:remove',  '#', 103, 1, sysdate(), null, null, '');
+insert into sys_menu values('20015', '名录导出',       '20010', '5', '', '', '', 1, 0, 'F', '0', '0', 'kinline:person:export',  '#', 103, 1, sysdate(), null, null, '');
+insert into sys_menu values('20020', '家谱设置修改',   '20000', '9', '', '', '', 1, 0, 'F', '0', '0', 'kinline:genealogy:edit', '#', 103, 1, sysdate(), null, null, '评论开关等家谱级设置');

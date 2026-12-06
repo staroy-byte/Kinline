@@ -18,8 +18,9 @@ export const useSettingsStore = defineStore('setting', () => {
     radiusBase: defaultSettings.radiusBase
   });
   const title = ref<string>(defaultSettings.title);
-  const theme = ref<string>(storageSetting.value.theme);
-  const sideTheme = ref<string>(storageSetting.value.sideTheme);
+  // 承脉：主题色和侧栏风格固定为设计稿，不读浏览器里缓存的旧设置（布局设置面板已隐藏）
+  const theme = ref<string>(defaultSettings.theme);
+  const sideTheme = ref<string>(defaultSettings.sideTheme);
   const showSettings = ref<boolean>(defaultSettings.showSettings);
   const tagsView = ref<boolean>(storageSetting.value.tagsView);
   const tagsIcon = ref<boolean>(storageSetting.value.tagsIcon);
