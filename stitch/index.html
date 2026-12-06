@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>承脉 KinLine · 家谱微信小程序 UI 设计总览（Stitch 第二轮定稿 13 屏）</title>
+  <title>承脉 KinLine · 小程序与管理后台全套 UI 设计总览（Stitch 16 屏）</title>
   <style>
     :root {
       --bg: #f7f3ea;
@@ -35,61 +35,36 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .seal {
-      width: 34px;
-      height: 34px;
-      border: 1.5px solid var(--red);
-      border-radius: 6px;
-      color: var(--red);
-      font-family: "Songti SC", "Noto Serif SC", serif;
-      font-weight: 700;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 34px; height: 34px;
+      border: 1.5px solid var(--red); border-radius: 6px;
+      color: var(--red); font-family: "Songti SC", "Noto Serif SC", serif;
+      font-weight: 700; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
       background: #fff5f3;
     }
-    h1 {
-      margin: 0;
-      font-family: "Songti SC", "Noto Serif SC", serif;
-      font-size: 20px;
-      font-weight: 700;
-    }
-    .sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    h1 { margin: 0; font-family: "Songti SC", "Noto Serif SC", serif; font-size: 20px; font-weight: 700; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .controls { display: flex; align-items: center; gap: 10px; }
     .btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
-      font-size: 13px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.15s;
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--ink); font-size: 13px;
+      cursor: pointer; text-decoration: none; transition: all 0.15s;
     }
-    .btn.active, .btn.primary {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
+    .btn.active, .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+    main { max-width: 1540px; margin: 0 auto; padding: 28px; }
+    .section-title {
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      font-size: 18px; font-weight: 700; color: var(--ink);
+      margin: 8px 0 18px; padding-left: 10px;
+      border-left: 4px solid var(--red);
     }
-    main {
-      max-width: 1520px;
-      margin: 0 auto;
-      padding: 28px;
+    .desktop-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 40px;
     }
     .grid {
       display: grid;
@@ -97,59 +72,26 @@
       gap: 24px;
     }
     .screen-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column;
       box-shadow: 0 4px 16px rgba(184, 147, 90, 0.07);
     }
     .card-head {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .badge {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--red);
-      background: #fdf0ed;
-      padding: 2px 8px;
-      border-radius: 4px;
+      font-size: 12px; font-weight: 600; color: var(--red);
+      background: #fdf0ed; padding: 2px 8px; border-radius: 4px;
     }
-    .title {
-      font-family: "Songti SC", "Noto Serif SC", serif;
-      font-weight: 600;
-      font-size: 15px;
-      flex: 1;
-    }
-    .open-link {
-      font-size: 12px;
-      color: var(--gold);
-      text-decoration: none;
-    }
+    .title { font-family: "Songti SC", "Noto Serif SC", serif; font-weight: 600; font-size: 15px; flex: 1; }
+    .open-link { font-size: 12px; color: var(--gold); text-decoration: none; }
     .open-link:hover { text-decoration: underline; }
-    .viewport {
-      height: 680px;
-      overflow-y: auto;
-      background: #efeae0;
-      position: relative;
-    }
-    .viewport img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .viewport iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: var(--bg);
-    }
+    .viewport { height: 680px; overflow-y: auto; background: #efeae0; position: relative; }
+    .viewport.desktop { height: auto; aspect-ratio: 16 / 10; overflow: hidden; }
+    .viewport img { width: 100%; height: auto; display: block; }
+    .viewport iframe { width: 100%; height: 100%; border: none; background: var(--bg); }
   </style>
 </head>
 <body>
@@ -157,23 +99,33 @@
     <div class="brand">
       <div class="seal">脉</div>
       <div>
-        <h1>承脉 KinLine · 家谱微信小程序 UI 设计总览（第二轮定稿）</h1>
-        <div class="sub">Google Stitch 同步更新 · 13 个核心页面 + 女儿建档态预览 · 无字辈/无房支/纯中文大白话/5 代一致数据</div>
+        <h1>承脉 KinLine · 微信小程序 + Web 管理后台全套 UI 设计总览</h1>
+        <div class="sub">Google Stitch 同步 · 小程序移动端 13 屏 + Web 管理后台桌面端 3 屏 · 新中式宣纸米白与朱砂红统一风格</div>
       </div>
     </div>
     <div class="controls">
-      <button class="btn active" id="mode-png" onclick="setMode('png')">高清长图模式 (PNG)</button>
-      <button class="btn" id="mode-html" onclick="setMode('html')">实时交互模式 (HTML)</button>
+      <button class="btn active" id="mode-png" onclick="setMode('png')">高清效果图模式 (PNG)</button>
+      <button class="btn" id="mode-html" onclick="setMode('html')">实时网页模式 (HTML)</button>
       <a class="btn primary" href="https://stitch.google.com/projects/2369434630370187274" target="_blank" rel="noopener">打开 Stitch 在线画布 ↗</a>
     </div>
   </header>
 
   <main>
-    <div class="grid" id="grid"></div>
+    <h2 class="section-title">一、Web 管理后台桌面端（1440×900 · 对齐 RuoYi-Vue-Plus 布局）</h2>
+    <div class="desktop-grid" id="desktop-grid"></div>
+
+    <h2 class="section-title">二、微信小程序移动端（390×844 · 共 13 屏 + 女儿建档态预览）</h2>
+    <div class="grid" id="mobile-grid"></div>
   </main>
 
   <script>
-    const SCREENS = [
+    const DESKTOP_SCREENS = [
+      { num: "14", slug: "14_admin_login", html: "14_admin_login.html", title: "管理后台 · 登录页（宣纸远山意境 · 无多租户/第三方图标 · 算术验证码）" },
+      { num: "15", slug: "15_admin_dashboard", html: "15_admin_dashboard.html", title: "管理后台 · 首页概览（深墨侧边栏 · 提审评论开关 · 五代人数分布 · 定时任务监控）" },
+      { num: "16", slug: "16_admin_person", html: "16_admin_person.html", title: "管理后台 · 人物与成员管理（RuoYi 左树右表 · 世代筛选 · Excel 导入 · 分页表格）" }
+    ];
+
+    const MOBILE_SCREENS = [
       { num: "01", slug: "01_home", html: "01_home.html", title: "首页（李氏家谱 · 近期生日 · 家族通知）" },
       { num: "02", slug: "02_family_tree", html: "02_family_tree.html", title: "族谱树（五世画布 · 女儿入一代 · 定位到我）" },
       { num: "03", slug: "03_person_living", html: "03_person_living.html", title: "人物详情（在世族人 · 关系路径）" },
@@ -192,23 +144,27 @@
 
     let currentMode = "png";
 
-    function render() {
-      const grid = document.getElementById("grid");
-      grid.innerHTML = SCREENS.map(s => `
+    function cardHtml(s, isDesktop) {
+      return `
         <section class="screen-card">
           <div class="card-head">
             <span class="badge">P${s.num}</span>
             <span class="title">${s.title}</span>
             <a class="open-link" href="${s.html}" target="_blank">单页打开 ↗</a>
           </div>
-          <div class="viewport">
+          <div class="viewport ${isDesktop ? 'desktop' : ''}">
             ${currentMode === "png"
               ? `<img src="${s.slug}.png" alt="${s.title}" loading="lazy" />`
               : `<iframe src="${s.html}" loading="lazy" title="${s.title}"></iframe>`
             }
           </div>
         </section>
-      `).join("");
+      `;
+    }
+
+    function render() {
+      document.getElementById("desktop-grid").innerHTML = DESKTOP_SCREENS.map(s => cardHtml(s, true)).join("");
+      document.getElementById("mobile-grid").innerHTML = MOBILE_SCREENS.map(s => cardHtml(s, false)).join("");
     }
 
     function setMode(mode) {

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1440, initial-scale=1.0" />
+  <title>承脉管理后台 · 登录</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face {
+      font-family: 'KinSerif';
+      src: local('Songti SC'), local('STSong'), local('Noto Serif SC'), serif;
+    }
+    @font-face {
+      font-family: 'KinSans';
+      src: local('PingFang SC'), local('Hiragino Sans GB'), local('Source Sans 3'), sans-serif;
+    }
+    html, body {
+      width: 1440px;
+      height: 900px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'KinSans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f7f3ea;
+      color: #1c1c16;
+    }
+    .font-serif-cn { font-family: 'KinSerif', 'Songti SC', serif; }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center select-none">
+  <!-- 宣纸底纹 + 远山水墨剪影 + 传统窗棂几何暗纹 -->
+  <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 22% 24%, rgba(233,192,131,0.22), transparent 52%), radial-gradient(circle at 82% 76%, rgba(162,59,44,0.08), transparent 48%), linear-gradient(180deg, #fdf9f0 0%, #f5efe2 100%);"></div>
+
+  <!-- 四角古典暗纹装饰 -->
+  <div class="pointer-events-none absolute top-7 left-8 w-16 h-16 border-t-2 border-l-2 border-[#b8935a]/30 rounded-tl-sm"></div>
+  <div class="pointer-events-none absolute top-7 right-8 w-16 h-16 border-t-2 border-r-2 border-[#b8935a]/30 rounded-tr-sm"></div>
+  <div class="pointer-events-none absolute bottom-7 left-8 w-16 h-16 border-b-2 border-l-2 border-[#b8935a]/30 rounded-bl-sm"></div>
+  <div class="pointer-events-none absolute bottom-7 right-8 w-16 h-16 border-b-2 border-r-2 border-[#b8935a]/30 rounded-br-sm"></div>
+
+  <!-- 底部水墨远山层叠 SVG -->
+  <svg class="pointer-events-none absolute bottom-0 left-0 w-full h-[290px] opacity-45" viewBox="0 0 1440 290" fill="none" preserveAspectRatio="none">
+    <path d="M0 210 C220 140, 390 190, 620 145 C860 98, 1090 175, 1440 115 L1440 290 L0 290 Z" fill="#e6decb" />
+    <path d="M0 242 C280 185, 520 225, 790 178 C1040 135, 1230 205, 1440 172 L1440 290 L0 290 Z" fill="#dcd2bc" opacity="0.75" />
+    <path d="M0 268 C340 232, 690 258, 1020 226 C1210 208, 1340 236, 1440 222 L1440 290 L0 290 Z" fill="#cfc3aa" opacity="0.55" />
+  </svg>
+
+  <!-- 居中双栏登录主卡 -->
+  <main class="relative z-10 w-[940px] h-[548px] rounded-2xl overflow-hidden bg-white shadow-[0_24px_64px_rgba(68,48,32,0.12)] border border-[#e6dcbf] grid grid-cols-12">
+    <!-- 左侧新中式品牌意境栏 -->
+    <section class="col-span-5 relative p-10 flex flex-col justify-between text-[#fdf9f0] overflow-hidden" style="background: linear-gradient(160deg, #261d1a 0%, #3d1d17 58%, #5e2219 100%);">
+      <div class="pointer-events-none absolute -right-12 -bottom-12 w-60 h-60 rounded-full bg-[#fed394]/10 blur-2xl"></div>
+      <div class="pointer-events-none absolute right-5 top-6 font-serif-cn text-[128px] leading-none text-white/[0.04] font-bold">脉</div>
+
+      <div class="relative z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-[#a23b2c] border border-[#fed394]/40 flex items-center justify-center shadow-md">
+            <span class="font-serif-cn text-[20px] font-bold tracking-widest text-white">脉</span>
+          </div>
+          <div>
+            <div class="font-serif-cn text-[20px] font-bold tracking-wider text-[#fdf9f0]">承脉 KinLine</div>
+            <div class="text-[12px] text-[#e9c083]/85 tracking-widest">私有家谱数据与运维平台</div>
+          </div>
+        </div>
+
+        <div class="mt-10">
+          <h1 class="font-serif-cn text-[28px] font-bold leading-snug tracking-wide text-white">
+            承续家族脉络<br />守护世系档案
+          </h1>
+          <p class="mt-3 text-[13.5px] leading-relaxed text-[#f4f0e7]/80">
+            面向单一家族私有化部署的管理后台，支持整谱人物世系维护、Excel 批量导入、认领修改核验与农历生辰定时提醒运维。
+          </p>
+        </div>
+
+        <div class="mt-7 space-y-3 text-[13px] text-[#f4f0e7]/90">
+          <div class="flex items-center gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-[#fed394]/20 text-[#fed394] flex items-center justify-center">
+              <span class="material-symbols-outlined text-[14px]">account_tree</span>
+            </span>
+            <span>五代世系结构化建档与关系校验</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-[#fed394]/20 text-[#fed394] flex items-center justify-center">
+              <span class="material-symbols-outlined text-[14px]">shield_lock</span>
+            </span>
+            <span>私有服务器独立存储，非族人不可见</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-[#fed394]/20 text-[#fed394] flex items-center justify-center">
+              <span class="material-symbols-outlined text-[14px]">notifications_active</span>
+            </span>
+            <span>农历生日自动换算与订阅推送监控</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-[12px] text-[#e9c083]/80">
+        <span class="font-serif-cn tracking-widest">宗枝千派同源水</span>
+        <span>单谱私有部署版</span>
+      </div>
+    </section>
+
+    <!-- 右侧登录表单栏（1:1 对齐 RuoYi login.vue 去除租户/第三方登录/语言切换后的精简结构） -->
+    <section class="col-span-7 px-14 py-11 flex flex-col justify-center bg-[#fffcf7]">
+      <div class="mb-7">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#822417]/10 text-[#822417] text-[12px] font-medium mb-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#822417]"></span>
+          <span>当前家谱：李氏家谱（陇西堂）</span>
+        </div>
+        <h2 class="font-serif-cn text-[26px] font-bold text-[#1c1c16] tracking-wide">承脉管理后台</h2>
+        <p class="text-[13.5px] text-[#666055] mt-1">请使用系统管理员或运维账号登录后台</p>
+      </div>
+
+      <form class="space-y-4" onsubmit="return false;">
+        <!-- 管理员账号 -->
+        <div>
+          <label class="block text-[13px] font-medium text-[#4b4630] mb-1.5">管理员账号</label>
+          <div class="h-[44px] px-3.5 rounded-lg bg-[#f7f3ea]/80 border border-[#dec0bb]/70 flex items-center gap-2.5 focus-within:border-[#822417] focus-within:bg-white transition-all">
+            <span class="material-symbols-outlined text-[19px] text-[#8a716d]">person</span>
+            <input type="text" value="admin" placeholder="请输入管理员账号" class="w-full bg-transparent text-[14.5px] text-[#1c1c16] focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- 登录密码 -->
+        <div>
+          <label class="block text-[13px] font-medium text-[#4b4630] mb-1.5">登录密码</label>
+          <div class="h-[44px] px-3.5 rounded-lg bg-[#f7f3ea]/80 border border-[#dec0bb]/70 flex items-center gap-2.5 focus-within:border-[#822417] focus-within:bg-white transition-all">
+            <span class="material-symbols-outlined text-[19px] text-[#8a716d]">lock</span>
+            <input type="password" value="admin123456" placeholder="请输入登录密码" class="w-full bg-transparent text-[14.5px] text-[#1c1c16] focus:outline-none" />
+            <span class="material-symbols-outlined text-[18px] text-[#8a716d] cursor-pointer">visibility_off</span>
+          </div>
+        </div>
+
+        <!-- 图形验证码（对应 RuoYi captchaEnabled） -->
+        <div>
+          <label class="block text-[13px] font-medium text-[#4b4630] mb-1.5">验证码</label>
+          <div class="flex items-center gap-3">
+            <div class="flex-1 h-[44px] px-3.5 rounded-lg bg-[#f7f3ea]/80 border border-[#dec0bb]/70 flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[19px] text-[#8a716d]">verified_user</span>
+              <input type="text" value="14" placeholder="请输入计算结果" class="w-full bg-transparent text-[14.5px] text-[#1c1c16] focus:outline-none" />
+            </div>
+            <div class="w-[132px] h-[44px] rounded-lg border border-[#e6dcbf] bg-[#f5efe2] flex items-center justify-center relative overflow-hidden cursor-pointer select-none" title="点击刷新验证码">
+              <svg width="132" height="44" viewBox="0 0 132 44">
+                <path d="M8 32 Q45 10 88 28 T124 16" stroke="#b8935a" stroke-width="1" fill="none" opacity="0.45"/>
+                <circle cx="26" cy="14" r="1.5" fill="#822417" opacity="0.4"/>
+                <circle cx="96" cy="33" r="1.5" fill="#785926" opacity="0.4"/>
+                <text x="66" y="28" text-anchor="middle" font-family="Georgia, serif" font-size="19" font-weight="bold" fill="#822417" letter-spacing="2">8 + 6 = ?</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 记住密码 -->
+        <div class="flex items-center justify-between pt-1">
+          <label class="inline-flex items-center gap-2 cursor-pointer text-[13px] text-[#57423e]">
+            <span class="w-4 h-4 rounded bg-[#822417] text-white flex items-center justify-center">
+              <span class="material-symbols-outlined text-[13px]">check</span>
+            </span>
+            <span>记住密码</span>
+          </label>
+          <span class="text-[12.5px] text-[#8a716d]">首次部署后请及时修改默认密码</span>
+        </div>
+
+        <!-- 登录主按钮 -->
+        <div class="pt-2">
+          <button type="button" onclick="window.location.href='15_admin_dashboard.html'" class="w-full h-[46px] rounded-lg bg-[#822417] hover:bg-[#a23b2c] text-white font-serif-cn text-[16px] font-semibold tracking-[0.25em] shadow-[0_6px_18px_rgba(130,36,23,0.25)] transition-all cursor-pointer">
+            登 录
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- 底部简洁版权说明 -->
+  <footer class="relative z-10 mt-7 text-[12.5px] text-[#785926]/85 tracking-wider">
+    承脉 KinLine · 私有家谱管理系统
+  </footer>
+</body>
+</html>

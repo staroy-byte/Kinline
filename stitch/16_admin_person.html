@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1440, initial-scale=1.0" />
+  <title>承脉管理后台 · 人物与成员管理</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face {
+      font-family: 'KinSerif';
+      src: local('Songti SC'), local('STSong'), local('Noto Serif SC'), serif;
+    }
+    @font-face {
+      font-family: 'KinSans';
+      src: local('PingFang SC'), local('Hiragino Sans GB'), local('Source Sans 3'), sans-serif;
+    }
+    html, body {
+      width: 1440px;
+      height: 900px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'KinSans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f7f3ea;
+      color: #1c1c16;
+    }
+    .font-serif-cn { font-family: 'KinSerif', 'Songti SC', serif; }
+  </style>
+</head>
+<body class="flex w-[1440px] h-[900px] overflow-hidden select-none">
+  <!-- 左侧深墨木色固定导航栏（RuoYi Sidebar 结构） -->
+  <aside class="w-[220px] h-full bg-[#221d1a] text-[#e6e2d9] flex flex-col shrink-0 border-r border-[#382f2a]">
+    <div class="h-[52px] px-4 flex items-center gap-2.5 border-b border-white/10 bg-[#1c1715]">
+      <div class="w-8 h-8 rounded-md bg-[#a23b2c] border border-[#fed394]/40 flex items-center justify-center shrink-0">
+        <span class="font-serif-cn text-[16px] font-bold text-white">脉</span>
+      </div>
+      <span class="font-serif-cn text-[16px] font-bold tracking-wider text-[#fdf9f0]">承脉管理后台</span>
+    </div>
+
+    <nav class="flex-1 py-3 px-2.5 space-y-1 text-[13.5px] overflow-y-auto">
+      <a href="15_admin_dashboard.html" class="h-[40px] px-3 rounded-lg text-[#d0c6aa] hover:bg-white/5 flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-[19px]">dashboard</span>
+        <span>首页概览</span>
+      </a>
+
+      <div class="pt-1">
+        <div class="h-[38px] px-3 rounded-lg text-[#e9c083] font-medium flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[19px]">account_tree</span>
+            <span>家谱管理</span>
+          </div>
+          <span class="material-symbols-outlined text-[17px]">expand_less</span>
+        </div>
+        <div class="mt-0.5 pl-3 space-y-0.5 text-[13px]">
+          <a href="#" class="h-[36px] px-3 rounded-lg text-[#d0c6aa] hover:bg-white/5 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#8a716d]"></span>
+            <span>家谱基础信息</span>
+          </a>
+          <!-- 当前激活菜单 -->
+          <a href="16_admin_person.html" class="h-[38px] px-3 rounded-lg bg-[#822417] text-white font-medium flex items-center gap-2 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#fed394]"></span>
+            <span>人物与成员管理</span>
+          </a>
+          <a href="#" class="h-[36px] px-3 rounded-lg text-[#d0c6aa] hover:bg-white/5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#8a716d]"></span>
+              <span>认领与修改审核</span>
+            </div>
+            <span class="px-1.5 py-0.2 rounded-full bg-[#a23b2c] text-white text-[11px] font-semibold">12</span>
+          </a>
+          <a href="#" class="h-[36px] px-3 rounded-lg text-[#d0c6aa] hover:bg-white/5 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#8a716d]"></span>
+            <span>通知与追思管理</span>
+          </a>
+          <a href="#" class="h-[36px] px-3 rounded-lg text-[#d0c6aa] hover:bg-white/5 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#8a716d]"></span>
+            <span>修订日志回滚</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <div class="h-[38px] px-3 rounded-lg text-[#d0c6aa] hover:bg-white/5 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[19px]">settings</span>
+            <span>系统管理</span>
+          </div>
+          <span class="material-symbols-outlined text-[17px]">expand_more</span>
+        </div>
+        <div class="mt-0.5 pl-4 space-y-0.5 text-[13px] text-[#a89f88]">
+          <div class="h-[34px] px-3 flex items-center">· 用户管理</div>
+          <div class="h-[34px] px-3 flex items-center">· 角色管理</div>
+          <div class="h-[34px] px-3 flex items-center">· 菜单管理</div>
+          <div class="h-[34px] px-3 flex items-center">· 文件存储</div>
+          <div class="h-[34px] px-3 flex items-center">· 参数设置</div>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <div class="h-[38px] px-3 rounded-lg text-[#d0c6aa] hover:bg-white/5 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[19px]">monitor_heart</span>
+            <span>系统监控</span>
+          </div>
+          <span class="material-symbols-outlined text-[17px]">expand_more</span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="p-3 border-t border-white/10 text-[11.5px] text-[#a89f88] flex items-center justify-between">
+      <span>私有单谱部署</span>
+      <span class="text-[#e9c083]">运行正常</span>
+    </div>
+  </aside>
+
+  <!-- 右侧主工作区 -->
+  <div class="flex-1 flex flex-col min-w-0 bg-[#f7f3ea]">
+    <!-- 顶部 Navbar -->
+    <header class="h-[52px] bg-[#fffcf7] border-b border-[#e6dcbf] px-5 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-[20px] text-[#57423e] cursor-pointer">menu_open</span>
+        <nav class="flex items-center gap-1.5 text-[13.5px]">
+          <span class="text-[#8a716d]">首页</span>
+          <span class="text-[#dec0bb]">/</span>
+          <span class="text-[#8a716d]">家谱管理</span>
+          <span class="text-[#dec0bb]">/</span>
+          <span class="text-[#1c1c16] font-medium">人物与成员管理</span>
+        </nav>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="px-3 py-1 rounded-full bg-[#fdf0ed] border border-[#dec0bb] text-[#822417] text-[12.5px] font-medium flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#822417]"></span>
+          <span>当前家谱：李氏家谱（陇西堂）</span>
+        </div>
+        <span class="material-symbols-outlined text-[20px] text-[#666055] cursor-pointer">search</span>
+        <span class="material-symbols-outlined text-[20px] text-[#666055] cursor-pointer">fullscreen</span>
+        <div class="flex items-center gap-2 pl-2 border-l border-[#e6dcbf]">
+          <div class="w-7 h-7 rounded-full bg-[#822417] text-white font-serif-cn text-[13px] font-bold flex items-center justify-center">管</div>
+          <span class="text-[13px] text-[#1c1c16] font-medium">admin</span>
+          <span class="material-symbols-outlined text-[16px] text-[#8a716d]">arrow_drop_down</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 多标签栏 TagsView -->
+    <div class="h-[36px] bg-[#fdf9f0] border-b border-[#e6dcbf] px-5 flex items-center gap-2 shrink-0 text-[12px]">
+      <a href="15_admin_dashboard.html" class="px-3 py-1 rounded bg-white border border-[#e6dcbf] text-[#57423e] hover:text-[#822417]">
+        首页概览
+      </a>
+      <span class="px-3 py-1 rounded bg-[#822417] text-white font-medium flex items-center gap-1.5 shadow-xs">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#fed394]"></span>
+        <span>人物与成员管理</span>
+        <span class="text-white/80 ml-0.5">×</span>
+      </span>
+      <span class="px-3 py-1 rounded bg-white border border-[#e6dcbf] text-[#57423e] flex items-center gap-1.5">
+        <span>认领与修改审核</span>
+        <span class="text-[#8a716d]">×</span>
+      </span>
+    </div>
+
+    <!-- 主体内容：RuoYi 经典左树右表布局 -->
+    <main class="flex-1 p-4 flex gap-4 min-h-0 overflow-hidden">
+      <!-- 左侧世代筛选树卡片（替代原 RuoYi 部门树） -->
+      <section class="w-[196px] bg-[#fffcf7] rounded-xl border border-[#e6dcbf] p-3 flex flex-col shrink-0 shadow-[0_2px_10px_rgba(184,147,90,0.04)]">
+        <div class="h-[36px] px-2.5 rounded-lg bg-[#f7f3ea] border border-[#e6dcbf] flex items-center gap-1.5 mb-3">
+          <span class="material-symbols-outlined text-[17px] text-[#8a716d]">search</span>
+          <input type="text" placeholder="筛选世代或状态" class="w-full bg-transparent text-[12.5px] text-[#1c1c16] placeholder:text-[#8a716d] focus:outline-none" />
+        </div>
+
+        <div class="text-[13px] space-y-1 flex-1">
+          <div class="h-[34px] px-2 rounded-lg font-serif-cn font-bold text-[#1c1c16] flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[17px] text-[#785926]">arrow_drop_down</span>
+            <span>李氏家谱（512人）</span>
+          </div>
+          <div class="pl-4 space-y-1">
+            <div class="h-[34px] px-2.5 rounded-lg bg-[#fdf0ed] text-[#822417] font-semibold flex items-center justify-between cursor-pointer">
+              <span>全部世代</span>
+              <span class="text-[11.5px]">512</span>
+            </div>
+            <div class="h-[34px] px-2.5 rounded-lg hover:bg-[#f7f3ea] text-[#4b4630] flex items-center justify-between cursor-pointer">
+              <span>第一世</span>
+              <span class="text-[11.5px] text-[#8a716d]">2人</span>
+            </div>
+            <div class="h-[34px] px-2.5 rounded-lg hover:bg-[#f7f3ea] text-[#4b4630] flex items-center justify-between cursor-pointer">
+              <span>第二世</span>
+              <span class="text-[11.5px] text-[#8a716d]">6人</span>
+            </div>
+            <div class="h-[34px] px-2.5 rounded-lg hover:bg-[#f7f3ea] text-[#4b4630] flex items-center justify-between cursor-pointer">
+              <span>第三世</span>
+              <span class="text-[11.5px] text-[#8a716d]">28人</span>
+            </div>
+            <div class="h-[34px] px-2.5 rounded-lg hover:bg-[#f7f3ea] text-[#4b4630] flex items-center justify-between cursor-pointer">
+              <span>第四世</span>
+              <span class="text-[11.5px] text-[#8a716d]">156人</span>
+            </div>
+            <div class="h-[34px] px-2.5 rounded-lg hover:bg-[#f7f3ea] text-[#4b4630] flex items-center justify-between cursor-pointer">
+              <span>第五世</span>
+              <span class="text-[11.5px] text-[#8a716d]">320人</span>
+            </div>
+          </div>
+
+          <div class="pt-3 mt-3 border-t border-[#f1eee5]">
+            <div class="px-2 text-[11.5px] text-[#8a716d] mb-1.5">数据核查视图</div>
+            <div class="h-[34px] px-2.5 rounded-lg hover:bg-[#f7f3ea] text-[#785926] flex items-center justify-between cursor-pointer">
+              <span>待核实人物</span>
+              <span class="px-1.5 py-0.2 rounded bg-[#fed394]/60 text-[#5d4210] text-[11px] font-semibold">19</span>
+            </div>
+            <div class="h-[34px] px-2.5 rounded-lg hover:bg-[#f7f3ea] text-[#57423e] flex items-center justify-between cursor-pointer">
+              <span>已绑定微信成员</span>
+              <span class="text-[11.5px] text-[#8a716d]">186</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧搜索栏 + 数据表格区 -->
+      <section class="flex-1 flex flex-col gap-3.5 min-w-0">
+        <!-- 顶部查询表单卡（Element Plus Search Card） -->
+        <div class="bg-[#fffcf7] rounded-xl border border-[#e6dcbf] px-4 py-3 shadow-[0_2px_10px_rgba(184,147,90,0.04)] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 text-[12.5px] whitespace-nowrap">
+            <div class="flex items-center gap-1.5">
+              <label class="text-[#4b4630] font-medium">姓名</label>
+              <input type="text" placeholder="请输入姓名" class="w-[122px] h-[34px] px-2.5 rounded-lg bg-[#f7f3ea] border border-[#e6dcbf] text-[12.5px] focus:outline-none" />
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label class="text-[#4b4630] font-medium">身份类型</label>
+              <div class="w-[118px] h-[34px] px-2.5 rounded-lg bg-[#f7f3ea] border border-[#e6dcbf] text-[#57423e] flex items-center justify-between">
+                <span>全部类型</span>
+                <span class="material-symbols-outlined text-[15px] text-[#8a716d]">expand_more</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label class="text-[#4b4630] font-medium">微信认领</label>
+              <div class="w-[114px] h-[34px] px-2.5 rounded-lg bg-[#f7f3ea] border border-[#e6dcbf] text-[#57423e] flex items-center justify-between">
+                <span>全部状态</span>
+                <span class="material-symbols-outlined text-[15px] text-[#8a716d]">expand_more</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label class="text-[#4b4630] font-medium">生存状态</label>
+              <div class="w-[102px] h-[34px] px-2.5 rounded-lg bg-[#f7f3ea] border border-[#e6dcbf] text-[#57423e] flex items-center justify-between">
+                <span>全部</span>
+                <span class="material-symbols-outlined text-[15px] text-[#8a716d]">expand_more</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+            <button class="h-[34px] px-3.5 rounded-lg bg-[#822417] text-white text-[12.5px] font-medium flex items-center gap-1 hover:bg-[#a23b2c]">
+              <span class="material-symbols-outlined text-[16px]">search</span>
+              <span>搜索</span>
+            </button>
+            <button class="h-[34px] px-3 rounded-lg bg-white border border-[#e6dcbf] text-[#57423e] text-[12.5px] flex items-center gap-1 hover:bg-[#f7f3ea]">
+              <span class="material-symbols-outlined text-[16px]">refresh</span>
+              <span>重置</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 下方数据表格卡（Element Plus Table + Toolbar + Pagination） -->
+        <div class="flex-1 bg-[#fffcf7] rounded-xl border border-[#e6dcbf] p-4 flex flex-col justify-between shadow-[0_2px_10px_rgba(184,147,90,0.04)] min-h-0">
+          <div>
+            <!-- 操作工具栏 -->
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2 text-[13px]">
+                <button class="h-[34px] px-3.5 rounded-lg bg-[#822417] text-white font-medium flex items-center gap-1 shadow-xs">
+                  <span class="material-symbols-outlined text-[17px]">add</span>
+                  <span>新增人物</span>
+                </button>
+                <button class="h-[34px] px-3 rounded-lg bg-[#fdf0ed] border border-[#dec0bb] text-[#822417] font-medium flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">edit</span>
+                  <span>修改</span>
+                </button>
+                <button class="h-[34px] px-3 rounded-lg bg-[#ffddae]/45 border border-[#e9c083] text-[#785926] font-medium flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">upload_file</span>
+                  <span>Excel 导入</span>
+                </button>
+                <button class="h-[34px] px-3 rounded-lg bg-white border border-[#e6dcbf] text-[#57423e] flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">download</span>
+                  <span>导出名录</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1.5 text-[#666055]">
+                <button class="w-8 h-8 rounded-full border border-[#e6dcbf] bg-white flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">search</span></button>
+                <button class="w-8 h-8 rounded-full border border-[#e6dcbf] bg-white flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">refresh</span></button>
+                <button class="w-8 h-8 rounded-full border border-[#e6dcbf] bg-white flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">grid_view</span></button>
+              </div>
+            </div>
+
+            <!-- 表格 -->
+            <div class="rounded-lg border border-[#e6dcbf] overflow-hidden">
+              <table class="w-full text-left border-collapse text-[12px] whitespace-nowrap">
+                <thead>
+                  <tr class="bg-[#f5efe2] text-[#4b4630] font-semibold border-b border-[#e6dcbf] h-[42px]">
+                    <th class="w-8 pl-2.5"><span class="inline-block w-4 h-4 rounded border border-[#c8bca4] bg-white"></span></th>
+                    <th class="px-1.5">姓名</th>
+                    <th class="px-1.5">性别</th>
+                    <th class="px-1.5">世代与排行</th>
+                    <th class="px-1.5">公历 / 农历生辰</th>
+                    <th class="px-1.5">父母 / 配偶</th>
+                    <th class="px-1.5">微信认领</th>
+                    <th class="px-1.5">状态</th>
+                    <th class="px-1.5">来源</th>
+                    <th class="pr-2.5 pl-1.5 text-right">操作</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#f1eee5]">
+                  <tr class="h-[52px] hover:bg-[#fdf9f0]">
+                    <td class="pl-2.5"><span class="inline-block w-4 h-4 rounded border border-[#c8bca4] bg-white"></span></td>
+                    <td class="px-1.5 font-serif-cn font-bold text-[#1c1c16] text-[13.5px]">李崇山</td>
+                    <td class="px-1.5 text-[#4b4630]">男</td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#f1eee5] text-[#4b4630] text-[11.5px]">第一世 · 长子</span></td>
+                    <td class="px-1.5 text-[#666055]">约 1885 — 1952 年</td>
+                    <td class="px-1.5 text-[#57423e]">配 黄氏</td>
+                    <td class="px-1.5 text-[#8a716d]">—</td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#ece8df] text-[#666055] text-[11px]">已故</span></td>
+                    <td class="px-1.5 text-[#666055]">老谱整理</td>
+                    <td class="pr-2.5 pl-1.5 text-right text-[#822417] space-x-1.5 font-medium"><span>详情</span><span>编辑</span><span>关系</span></td>
+                  </tr>
+
+                  <tr class="h-[52px] hover:bg-[#fdf9f0]">
+                    <td class="pl-2.5"><span class="inline-block w-4 h-4 rounded border border-[#c8bca4] bg-white"></span></td>
+                    <td class="px-1.5 font-serif-cn font-bold text-[#1c1c16] text-[13.5px]">李德福</td>
+                    <td class="px-1.5 text-[#4b4630]">男</td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#f1eee5] text-[#4b4630] text-[11.5px]">第二世 · 长子</span></td>
+                    <td class="px-1.5 text-[#666055]">1908 — 1976（戊申）</td>
+                    <td class="px-1.5 text-[#57423e]">父 李崇山 · 配 陈氏</td>
+                    <td class="px-1.5 text-[#8a716d]">—</td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#ece8df] text-[#666055] text-[11px]">已故</span></td>
+                    <td class="px-1.5 text-[#666055]">老谱整理</td>
+                    <td class="pr-2.5 pl-1.5 text-right text-[#822417] space-x-1.5 font-medium"><span>详情</span><span>编辑</span><span>关系</span></td>
+                  </tr>
+
+                  <tr class="h-[52px] hover:bg-[#fdf9f0]">
+                    <td class="pl-2.5"><span class="inline-block w-4 h-4 rounded border border-[#c8bca4] bg-white"></span></td>
+                    <td class="px-1.5 font-serif-cn font-bold text-[#1c1c16] text-[13.5px]">李宗盛</td>
+                    <td class="px-1.5 text-[#4b4630]">男</td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#f1eee5] text-[#4b4630] text-[11.5px]">第三世 · 长子</span></td>
+                    <td class="px-1.5 text-[#1c1c16]">1947-12-28（冬月初八）</td>
+                    <td class="px-1.5 text-[#57423e]">父 李德福 · 配 周氏</td>
+                    <td class="px-1.5"><span class="text-[#2e6b3e] font-medium">已绑定 · 松鹤延年</span></td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#e5f3e8] text-[#2e6b3e] text-[11px]">在世</span></td>
+                    <td class="px-1.5 text-[#666055]">本人核对</td>
+                    <td class="pr-2.5 pl-1.5 text-right text-[#822417] space-x-1.5 font-medium"><span>详情</span><span>编辑</span><span>关系</span></td>
+                  </tr>
+
+                  <tr class="h-[52px] hover:bg-[#fdf9f0] bg-[#fdf9f0]/60">
+                    <td class="pl-2.5"><span class="inline-flex w-4 h-4 rounded bg-[#822417] text-white items-center justify-center"><span class="material-symbols-outlined text-[12px]">check</span></span></td>
+                    <td class="px-1.5 font-serif-cn font-bold text-[#1c1c16] text-[13.5px]">李建国</td>
+                    <td class="px-1.5 text-[#4b4630]">男</td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#f1eee5] text-[#4b4630] text-[11.5px]">第四世 · 长子</span></td>
+                    <td class="px-1.5 text-[#1c1c16]">1952-03-14（二月十九）</td>
+                    <td class="px-1.5 text-[#57423e]">父 李宗盛 · 配 王秀英</td>
+                    <td class="px-1.5 text-[#8a716d]">未认领</td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#fed394]/70 text-[#785926] text-[11px] font-medium">待核实</span></td>
+                    <td class="px-1.5 text-[#785926]">三叔公口述</td>
+                    <td class="pr-2.5 pl-1.5 text-right text-[#822417] space-x-1.5 font-medium"><span>详情</span><span>编辑</span><span>关系</span></td>
+                  </tr>
+
+                  <tr class="h-[52px] hover:bg-[#fdf9f0]">
+                    <td class="pl-2.5"><span class="inline-block w-4 h-4 rounded border border-[#c8bca4] bg-white"></span></td>
+                    <td class="px-1.5 font-serif-cn font-bold text-[#1c1c16] text-[13.5px]">王秀英</td>
+                    <td class="px-1.5 text-[#822417]">女</td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#ffddae]/55 text-[#785926] text-[11.5px]">第四世 · 配偶</span></td>
+                    <td class="px-1.5 text-[#1c1c16]">1956年（腊月廿三）</td>
+                    <td class="px-1.5 text-[#57423e]">夫 李建国 · 娘家父 王德隆</td>
+                    <td class="px-1.5 text-[#8a716d]">未认领</td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#e5f3e8] text-[#2e6b3e] text-[11px]">在世</span></td>
+                    <td class="px-1.5 text-[#666055]">三叔公口述</td>
+                    <td class="pr-2.5 pl-1.5 text-right text-[#822417] space-x-1.5 font-medium"><span>详情</span><span>编辑</span><span>关系</span></td>
+                  </tr>
+
+                  <tr class="h-[52px] hover:bg-[#fdf9f0]">
+                    <td class="pl-2.5"><span class="inline-block w-4 h-4 rounded border border-[#c8bca4] bg-white"></span></td>
+                    <td class="px-1.5 font-serif-cn font-bold text-[#1c1c16] text-[13.5px]">
+                      <span>李明远</span>
+                      <span class="ml-1 px-1 py-0.2 rounded bg-[#822417] text-white font-sans text-[10px] font-semibold">谱主</span>
+                    </td>
+                    <td class="px-1.5 text-[#4b4630]">男</td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#fdf0ed] text-[#822417] text-[11.5px] font-medium">第五世 · 次子</span></td>
+                    <td class="px-1.5 text-[#1c1c16]">1986-09-12（八月初九）</td>
+                    <td class="px-1.5 text-[#57423e]">父 李建国 · 母 王秀英</td>
+                    <td class="px-1.5"><span class="text-[#2e6b3e] font-medium">已绑定 · 李明远</span></td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#e5f3e8] text-[#2e6b3e] text-[11px]">在世</span></td>
+                    <td class="px-1.5 text-[#666055]">谱主建档</td>
+                    <td class="pr-2.5 pl-1.5 text-right text-[#822417] space-x-1.5 font-medium"><span>详情</span><span>编辑</span><span>关系</span></td>
+                  </tr>
+
+                  <tr class="h-[52px] hover:bg-[#fdf9f0]">
+                    <td class="pl-2.5"><span class="inline-block w-4 h-4 rounded border border-[#c8bca4] bg-white"></span></td>
+                    <td class="px-1.5 font-serif-cn font-bold text-[#1c1c16] text-[13.5px]">李嘉琳</td>
+                    <td class="px-1.5 text-[#822417]">女</td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#fdf0ed] text-[#822417] text-[11.5px]">第五世 · 次女（入一代）</span></td>
+                    <td class="px-1.5 text-[#1c1c16]">1991-05-18（四月初五）</td>
+                    <td class="px-1.5 text-[#57423e]">父 李文渊 · 夫 张建华</td>
+                    <td class="px-1.5"><span class="text-[#2e6b3e] font-medium">已绑定 · 嘉琳</span></td>
+                    <td class="px-1.5"><span class="px-1.5 py-0.5 rounded bg-[#e5f3e8] text-[#2e6b3e] text-[11px]">在世</span></td>
+                    <td class="px-1.5 text-[#666055]">本人补录</td>
+                    <td class="pr-2.5 pl-1.5 text-right text-[#822417] space-x-1.5 font-medium"><span>详情</span><span>编辑</span><span>关系</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 底部分页栏（Element Plus Pagination） -->
+          <div class="pt-3 flex items-center justify-end gap-2 text-[12.5px] text-[#57423e]">
+            <span>共 512 条</span>
+            <div class="px-2.5 py-1 rounded border border-[#e6dcbf] bg-white flex items-center gap-1">
+              <span>10条/页</span>
+              <span class="material-symbols-outlined text-[15px] text-[#8a716d]">expand_more</span>
+            </div>
+            <button class="w-7 h-7 rounded bg-[#f7f3ea] text-[#8a716d] flex items-center justify-center">‹</button>
+            <button class="w-7 h-7 rounded bg-[#822417] text-white font-semibold flex items-center justify-center">1</button>
+            <button class="w-7 h-7 rounded bg-[#f7f3ea] hover:bg-[#ece8df] flex items-center justify-center">2</button>
+            <button class="w-7 h-7 rounded bg-[#f7f3ea] hover:bg-[#ece8df] flex items-center justify-center">3</button>
+            <button class="w-7 h-7 rounded bg-[#f7f3ea] hover:bg-[#ece8df] flex items-center justify-center">4</button>
+            <span class="px-1 text-[#8a716d]">…</span>
+            <button class="w-7 h-7 rounded bg-[#f7f3ea] hover:bg-[#ece8df] flex items-center justify-center">52</button>
+            <button class="w-7 h-7 rounded bg-[#f7f3ea] text-[#57423e] flex items-center justify-center">›</button>
+            <span class="ml-1">前往</span>
+            <input type="text" value="1" class="w-10 h-7 rounded border border-[#e6dcbf] bg-white text-center" />
+            <span>页</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

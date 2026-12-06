@@ -3,8 +3,8 @@
   "projectTitle": "承脉 KinLine · 家谱小程序",
   "projectUrl": "https://stitch.google.com/projects/2369434630370187274",
   "designSystem": "assets/6500ef058c7f418981fe6ab277eb2bd0",
-  "round": "Round 2 (2026-12-05)",
-  "totalScreens": 13,
+  "round": "Round 2 + Admin Desktop (2026-12-06)",
+  "totalScreens": 16,
   "extraPreviews": [
     "09b_add_daughter.png"
   ],
@@ -19,7 +19,8 @@
       "htmlRes": "projects/2369434630370187274/files/9290626554732330233",
       "imgRes": "projects/2369434630370187274/files/9290626554732327419",
       "width": 390,
-      "height": 1426
+      "height": 1426,
+      "deviceType": "MOBILE"
     },
     {
       "order": 2,
@@ -31,7 +32,8 @@
       "htmlRes": "projects/2369434630370187274/files/11402852816056553623",
       "imgRes": "projects/2369434630370187274/files/11402852816056557149",
       "width": 390,
-      "height": 844
+      "height": 844,
+      "deviceType": "MOBILE"
     },
     {
       "order": 3,
@@ -43,7 +45,8 @@
       "htmlRes": "projects/2369434630370187274/files/1033377015771615374",
       "imgRes": "projects/2369434630370187274/files/1033377015771618196",
       "width": 390,
-      "height": 1131
+      "height": 1131,
+      "deviceType": "MOBILE"
     },
     {
       "order": 4,
@@ -55,7 +58,8 @@
       "htmlRes": "projects/2369434630370187274/files/5193378872326863502",
       "imgRes": "projects/2369434630370187274/files/5193378872326862616",
       "width": 390,
-      "height": 2010
+      "height": 2010,
+      "deviceType": "MOBILE"
     },
     {
       "order": 5,
@@ -67,7 +71,8 @@
       "htmlRes": "projects/2369434630370187274/files/16791555857575283052",
       "imgRes": "projects/2369434630370187274/files/16791555857575282322",
       "width": 390,
-      "height": 884
+      "height": 884,
+      "deviceType": "MOBILE"
     },
     {
       "order": 6,
@@ -79,7 +84,8 @@
       "htmlRes": "projects/2369434630370187274/files/5582160835758922389",
       "imgRes": "projects/2369434630370187274/files/5582160835758923295",
       "width": 390,
-      "height": 1045
+      "height": 1045,
+      "deviceType": "MOBILE"
     },
     {
       "order": 7,
@@ -91,7 +97,8 @@
       "htmlRes": "projects/2369434630370187274/files/12647094634760973720",
       "imgRes": "projects/2369434630370187274/files/12647094634760973658",
       "width": 390,
-      "height": 1233
+      "height": 1233,
+      "deviceType": "MOBILE"
     },
     {
       "order": 8,
@@ -103,7 +110,8 @@
       "htmlRes": "projects/2369434630370187274/files/15757799006350258647",
       "imgRes": "projects/2369434630370187274/files/15757799006350261321",
       "width": 390,
-      "height": 1865
+      "height": 1865,
+      "deviceType": "MOBILE"
     },
     {
       "order": 9,
@@ -115,7 +123,8 @@
       "htmlRes": "projects/2369434630370187274/files/2925599110882175526",
       "imgRes": "projects/2369434630370187274/files/2925599110882174152",
       "width": 390,
-      "height": 1664
+      "height": 1664,
+      "deviceType": "MOBILE"
     },
     {
       "order": 10,
@@ -127,7 +136,8 @@
       "htmlRes": "projects/2369434630370187274/files/4138830418967634631",
       "imgRes": "projects/2369434630370187274/files/4138830418967637661",
       "width": 390,
-      "height": 899
+      "height": 899,
+      "deviceType": "MOBILE"
     },
     {
       "order": 11,
@@ -139,7 +149,8 @@
       "htmlRes": "projects/2369434630370187274/files/3560003602903285944",
       "imgRes": "projects/2369434630370187274/files/3560003602903288338",
       "width": 390,
-      "height": 936
+      "height": 936,
+      "deviceType": "MOBILE"
     },
     {
       "order": 12,
@@ -151,7 +162,8 @@
       "htmlRes": "projects/2369434630370187274/files/3199998590916090024",
       "imgRes": "projects/2369434630370187274/files/3199998590916090422",
       "width": 390,
-      "height": 1520
+      "height": 1520,
+      "deviceType": "MOBILE"
     },
     {
       "order": 13,
@@ -163,7 +175,47 @@
       "htmlRes": "projects/2369434630370187274/files/2000927593439585337",
       "imgRes": "projects/2369434630370187274/files/2000927593439587843",
       "width": 390,
-      "height": 1041
+      "height": 1041,
+      "deviceType": "MOBILE"
+    },
+    {
+      "order": 14,
+      "slug": "14_admin_login",
+      "label": "14 · 管理后台登录页（Desktop 1440×900）",
+      "deviceType": "DESKTOP",
+      "screenId": "2f41580233564ef0964aa5884ac602d6",
+      "htmlFile": "14_admin_login.html",
+      "pngFile": "14_admin_login.png",
+      "htmlRes": "projects/2369434630370187274/files/6645433403095680758",
+      "imgRes": "projects/2369434630370187274/files/6645433403095681852",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "order": 15,
+      "slug": "15_admin_dashboard",
+      "label": "15 · 管理后台首页概览（Desktop 1440×900）",
+      "deviceType": "DESKTOP",
+      "screenId": "0df1d6f3aee84898b303915e3a9b7c30",
+      "htmlFile": "15_admin_dashboard.html",
+      "pngFile": "15_admin_dashboard.png",
+      "htmlRes": "projects/2369434630370187274/files/17149114224816601301",
+      "imgRes": "projects/2369434630370187274/files/17149114224816599659",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "order": 16,
+      "slug": "16_admin_person",
+      "label": "16 · 管理后台人物与成员管理（Desktop 1440×900）",
+      "deviceType": "DESKTOP",
+      "screenId": "b958e9c10d54453cb442a49aff08a669",
+      "htmlFile": "16_admin_person.html",
+      "pngFile": "16_admin_person.png",
+      "htmlRes": "projects/2369434630370187274/files/13027590004507540985",
+      "imgRes": "projects/2369434630370187274/files/13027590004507540583",
+      "width": 1440,
+      "height": 900
     }
   ]
 }
