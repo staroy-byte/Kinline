@@ -116,6 +116,8 @@ security:
     - /error
     - /*/api-docs
     - /*/api-docs/**
+    # 小程序接口由承脉模块自己的拦截器校验（独立的 kinline 登录体系）
+    - /kinline/app/**
 
 # 多租户配置
 tenant:
@@ -251,6 +253,8 @@ websocket:
 
 --- # 承脉（家谱）业务配置
 kinline:
+  # 开发登录：本地测试时不经微信直接选人登录，正式环境必须为 false
+  dev-login: ${KINLINE_DEV_LOGIN:false}
   wechat:
     # 小程序 AppID / AppSecret，通过环境变量注入，不要写进仓库
     app-id: ${KINLINE_WX_APPID:}

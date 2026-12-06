@@ -3,13 +3,15 @@
     {
       "path": "pages/home/index",
       "style": {
-        "navigationBarTitleText": "首页"
+        "navigationBarTitleText": "承脉",
+        "enablePullDownRefresh": true
       }
     },
     {
       "path": "pages/tree/index",
       "style": {
-        "navigationBarTitleText": "族谱"
+        "navigationBarTitleText": "族谱",
+        "disableScroll": true
       }
     },
     {
@@ -21,7 +23,8 @@
     {
       "path": "pages/mine/index",
       "style": {
-        "navigationBarTitleText": "我的"
+        "navigationBarTitleText": "我的",
+        "enablePullDownRefresh": true
       }
     },
     {
@@ -70,6 +73,12 @@
       "path": "pages/audit/index",
       "style": {
         "navigationBarTitleText": "审核中心"
+      }
+    },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录承脉"
       }
     }
   ],

@@ -62,21 +62,17 @@ public class GenealogyAdminServiceImpl implements IGenealogyAdminService {
     private final GenMemberMapper memberMapper;
     private final GenChangeRequestMapper changeRequestMapper;
     private final KinlineProperties properties;
+    private final GenealogyContextLoader contextLoader;
 
     // ---------------- 家谱 ----------------
 
     @Override
     public GenGenealogy currentGenealogy() {
-        return genealogyMapper.selectOne(Wrappers.<GenGenealogy>lambdaQuery()
-            .orderByAsc(GenGenealogy::getGenealogyId).last("limit 1"));
+        return contextLoader.currentGenealogy();
     }
 
     private GenGenealogy requireGenealogy() {
-        GenGenealogy g = currentGenealogy();
-        if (g == null) {
-            throw new ServiceException("还没有建立家谱，请先初始化家谱基础信息");
-        }
-        return g;
+        return contextLoader.requireGenealogy();
     }
 
     @Override
@@ -88,13 +84,7 @@ public class GenealogyAdminServiceImpl implements IGenealogyAdminService {
     }
 
     private GenealogyContext loadContext() {
-        GenGenealogy g = requireGenealogy();
-        Long gid = g.getGenealogyId();
-        return new GenealogyContext(g,
-            personMapper.selectList(Wrappers.<GenPerson>lambdaQuery().eq(GenPerson::getGenealogyId, gid)),
-            unionMapper.selectList(Wrappers.<GenUnion>lambdaQuery().eq(GenUnion::getGenealogyId, gid)),
-            parentChildMapper.selectList(Wrappers.<GenParentChild>lambdaQuery().eq(GenParentChild::getGenealogyId, gid)),
-            memberMapper.selectList(Wrappers.<GenMember>lambdaQuery().eq(GenMember::getGenealogyId, gid)));
+        return contextLoader.load();
     }
 
     // ---------------- 首页概览 ----------------

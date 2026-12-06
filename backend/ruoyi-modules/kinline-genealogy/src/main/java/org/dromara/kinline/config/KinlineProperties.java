@@ -16,6 +16,11 @@ public class KinlineProperties {
 
     private BirthdayReminder birthdayReminder = new BirthdayReminder();
 
+    /**
+     * 开发登录：不经微信，直接以谱中某人的身份登录小程序。只用于本地测试，正式环境必须关闭。
+     */
+    private boolean devLogin = false;
+
     @Data
     public static class Wechat {
         /** 小程序 AppID */

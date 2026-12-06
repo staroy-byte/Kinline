@@ -54,6 +54,8 @@ services:
       KINLINE_WX_APPID: ${KINLINE_WX_APPID:-}
       KINLINE_WX_SECRET: ${KINLINE_WX_SECRET:-}
       KINLINE_WX_BIRTHDAY_TPL: ${KINLINE_WX_BIRTHDAY_TPL:-}
+      # 开发登录：只在本地测试时打开，正式环境保持 false
+      KINLINE_DEV_LOGIN: ${KINLINE_DEV_LOGIN:-false}
     volumes:
       - app-logs:/ruoyi/server/logs
 
