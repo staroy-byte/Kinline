@@ -56,6 +56,21 @@
 
 上游来源和本地改动见 [UPSTREAM.md](UPSTREAM.md)。
 
+## 本地测试
+
+用 Docker Compose 在本机起整套服务（端口 8080），再导入样例家族数据：
+
+```bash
+cd deploy
+cp .env.example .env   # 本地测试把 KINLINE_HTTP_PORT 改成 8080，密码随便填
+docker compose up -d --build
+docker compose exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" kinline' < ../backend/script/sql/dev_seed.sql
+```
+
+- 管理后台：<http://localhost:8080>，默认账号 `admin` / `admin123`
+- 接口：`http://localhost:8080/prod-api/...`
+- 小程序 H5 预览：`cd miniapp && cp .env.example .env.development && npm install && npm run dev:h5`
+
 ## 本地开发
 
 后端（本机不需要装 Java，用 Docker 编译）：

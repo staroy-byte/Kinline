@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "miniapp-h5",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "miniapp", "run", "dev:h5", "--", "--port", "5173"],
+      "port": 5173
+    }
+  ]
+}
